@@ -2,7 +2,7 @@
 
 Base para os slides e para a discussão do seminário. Os números vêm de [`RESULTADOS.md`](RESULTADOS.md), gerado pelo
 `scripts/tp3_collect.py` a partir dos `summary.json` de cada repetição. A configuração e o contrato estão em
-[`README-TP3.md`](../../README-TP3.md).
+[`README.md`](../../README.md).
 
 ## 1. Resumo
 
@@ -181,7 +181,7 @@ clientes. Esse é o "ruído" que entra no *tempo sem atender* dos outros cenári
   voltar, vê um mandato maior, vira seguidor e tem a sua entrada não confirmada sobrescrita (`m3-leader`). Um líder
   isolado deixa de se considerar líder por *CheckQuorum*. Na aplicação, só o nó dono do mutex no `etcd-sync` escreve
   em R. O CAS em `mod_revision` impede que uma escrita calculada sobre leitura velha sobrescreva uma mais nova. O
-  fencing por época do lock fica descrito no `README-TP3.md`, seção 10.
+  fencing por época do lock fica descrito no `README.md`, seção 10.
 * **Qual é o efeito de perder uma réplica, o primário ou a maioria?**
   * **Uma réplica (seguidor):** nenhuma interrupção perceptível, porque a maioria continua (recuperação de 0,01–1,7 s,
     só o pedido que estava nela).
@@ -204,4 +204,4 @@ clientes. Esse é o "ruído" que entra no *tempo sem atender* dos outros cenári
   cada 100 ms. A recuperação e o tempo sem atender usam os `END` no relógio do observador. O tempo sem atender inclui
   a pausa natural entre pedidos (1–5 s) e, por isso, é limitado por baixo pela carga, não só pela falha.
 * **Família F1 não estudada.** O mutex continua num `etcd-sync` de 1 membro. Perda de autorização, expiração de sessão
-  e fencing por época estão discutidos no `README-TP3.md`, seção 10, sem experimento.
+  e fencing por época estão discutidos no `README.md`, seção 10, sem experimento.
