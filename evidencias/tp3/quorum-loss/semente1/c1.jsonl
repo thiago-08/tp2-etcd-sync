@@ -1,0 +1,24 @@
+{"ts": 1797098920.904916, "mono": 2467.8367, "component": "c1", "event": "CLIENT_START", "node_url": "http://node1:9000", "planned": 10, "think_min": 1.0, "think_max": 5.0, "heavy": false, "seed": "1"}
+{"ts": 1797098924.561244, "mono": 2471.49303, "component": "c1", "event": "SEND", "request_id": "c1-1", "send": 1}
+{"ts": 1797098924.63808, "mono": 2471.56986, "component": "c1", "event": "RECEIVED_COMMITTED", "request_id": "c1-1", "send": 1, "latency_s": 0.076827, "total_latency_s": 0.076838, "node_wait_s": 0.061415, "store_status": "APPLIED", "seq": 5, "revision": 6, "raft_term": 2, "member": "4a780942533fd54d"}
+{"ts": 1797098926.789228, "mono": 2473.721026, "component": "c1", "event": "SEND", "request_id": "c1-2", "send": 1}
+{"ts": 1797098926.807371, "mono": 2473.73915, "component": "c1", "event": "RECEIVED_COMMITTED", "request_id": "c1-2", "send": 1, "latency_s": 0.01814, "total_latency_s": 0.018154, "node_wait_s": 0.003558, "store_status": "APPLIED", "seq": 7, "revision": 8, "raft_term": 2, "member": "4a780942533fd54d"}
+{"ts": 1797098930.324109, "mono": 2477.255909, "component": "c1", "event": "SEND", "request_id": "c1-3", "send": 1}
+{"ts": 1797098951.510945, "mono": 2498.442725, "component": "c1", "event": "RECEIVED_UNKNOWN", "request_id": "c1-3", "send": 1, "latency_s": 21.186836, "error": null}
+{"ts": 1797098952.511138, "mono": 2499.442935, "component": "c1", "event": "SEND", "request_id": "c1-3", "send": 2}
+{"ts": 1797098956.804116, "mono": 2503.735895, "component": "c1", "event": "RECEIVED_COMMITTED", "request_id": "c1-3", "send": 2, "latency_s": 4.292978, "total_latency_s": 26.480019, "node_wait_s": 4.081242, "store_status": "APPLIED", "seq": 16, "revision": 17, "raft_term": 3, "member": "4a780942533fd54d"}
+{"ts": 1797098958.551189, "mono": 2505.482981, "component": "c1", "event": "SEND", "request_id": "c1-4", "send": 1}
+{"ts": 1797098958.564914, "mono": 2505.496692, "component": "c1", "event": "RECEIVED_COMMITTED", "request_id": "c1-4", "send": 1, "latency_s": 0.013722, "total_latency_s": 0.013731, "node_wait_s": 0.002878, "store_status": "APPLIED", "seq": 18, "revision": 19, "raft_term": 3, "member": "4a780942533fd54d"}
+{"ts": 1797098959.939558, "mono": 2506.871353, "component": "c1", "event": "SEND", "request_id": "c1-5", "send": 1}
+{"ts": 1797098959.953873, "mono": 2506.885652, "component": "c1", "event": "RECEIVED_COMMITTED", "request_id": "c1-5", "send": 1, "latency_s": 0.014313, "total_latency_s": 0.014323, "node_wait_s": 0.003057, "store_status": "APPLIED", "seq": 21, "revision": 22, "raft_term": 3, "member": "4a780942533fd54d"}
+{"ts": 1797098964.467351, "mono": 2511.399145, "component": "c1", "event": "SEND", "request_id": "c1-6", "send": 1}
+{"ts": 1797098964.488627, "mono": 2511.420407, "component": "c1", "event": "RECEIVED_COMMITTED", "request_id": "c1-6", "send": 1, "latency_s": 0.021268, "total_latency_s": 0.021279, "node_wait_s": 0.004394, "store_status": "APPLIED", "seq": 26, "revision": 27, "raft_term": 3, "member": "4a780942533fd54d"}
+{"ts": 1797098967.889389, "mono": 2514.821184, "component": "c1", "event": "SEND", "request_id": "c1-7", "send": 1}
+{"ts": 1797098967.907359, "mono": 2514.839138, "component": "c1", "event": "RECEIVED_COMMITTED", "request_id": "c1-7", "send": 1, "latency_s": 0.017967, "total_latency_s": 0.017979, "node_wait_s": 0.003935, "store_status": "APPLIED", "seq": 33, "revision": 34, "raft_term": 3, "member": "4a780942533fd54d"}
+{"ts": 1797098969.509784, "mono": 2516.441577, "component": "c1", "event": "SEND", "request_id": "c1-8", "send": 1}
+{"ts": 1797098969.523273, "mono": 2516.455051, "component": "c1", "event": "RECEIVED_COMMITTED", "request_id": "c1-8", "send": 1, "latency_s": 0.013485, "total_latency_s": 0.013494, "node_wait_s": 0.003039, "store_status": "APPLIED", "seq": 36, "revision": 37, "raft_term": 3, "member": "4a780942533fd54d"}
+{"ts": 1797098974.288005, "mono": 2521.219793, "component": "c1", "event": "SEND", "request_id": "c1-9", "send": 1}
+{"ts": 1797098974.31068, "mono": 2521.242459, "component": "c1", "event": "RECEIVED_COMMITTED", "request_id": "c1-9", "send": 1, "latency_s": 0.022665, "total_latency_s": 0.022677, "node_wait_s": 0.003426, "store_status": "APPLIED", "seq": 45, "revision": 46, "raft_term": 3, "member": "4a780942533fd54d"}
+{"ts": 1797098976.742645, "mono": 2523.674439, "component": "c1", "event": "SEND", "request_id": "c1-10", "send": 1}
+{"ts": 1797098976.764413, "mono": 2523.696194, "component": "c1", "event": "RECEIVED_COMMITTED", "request_id": "c1-10", "send": 1, "latency_s": 0.021761, "total_latency_s": 0.021776, "node_wait_s": 0.004204, "store_status": "APPLIED", "seq": 48, "revision": 49, "raft_term": 3, "member": "4a780942533fd54d"}
+{"ts": 1797098976.764578, "mono": 2523.696357, "component": "c1", "event": "CLIENT_DONE", "completed": 10, "gave_up": 0, "total_s": 52.203342}

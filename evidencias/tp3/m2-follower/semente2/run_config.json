@@ -1,0 +1,27 @@
+{
+ "scenario": "m2-follower",
+ "seed": 2,
+ "nodes": 5,
+ "clients": 5,
+ "requests": 10,
+ "think_min": 1.0,
+ "think_max": 5.0,
+ "fault_at": 12,
+ "hold_s": 1.5,
+ "downtime": 8.0,
+ "quorum_downtime": 25.0,
+ "attempt_timeout": 3.0,
+ "store_deadline": 20.0,
+ "hook_port": 17000,
+ "start_delay": 5.0,
+ "run_id": "tp3-20261212-180036-m2-follower-s2",
+ "keep": false,
+ "no_build": true,
+ "spec": {
+  "moment": 2,
+  "phase": "before_txn",
+  "target": "follower",
+  "action": "isolate_crash",
+  "send_to": "target"
+ }
+}

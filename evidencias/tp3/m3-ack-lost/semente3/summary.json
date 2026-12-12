@@ -1,0 +1,1344 @@
+{
+ "checks": [
+  {
+   "name": "Deduplicação: nenhum pedido aplicado mais de uma vez",
+   "ok": true,
+   "detail": "efeitos repetidos = 0 []"
+  },
+  {
+   "name": "Nenhuma operação confirmada (COMMITTED) ausente do estado recuperado",
+   "ok": true,
+   "detail": "confirmados = 50, ausentes de R = 0 []"
+  },
+  {
+   "name": "Todos os pedidos planejados confirmados após a recuperação",
+   "ok": true,
+   "detail": "planejados = 50, confirmados = 50, sem confirmação = []"
+  },
+  {
+   "name": "R consistente: contador = histórico = registros de deduplicação",
+   "ok": true,
+   "detail": "contador = 50, histórico = 50, applied = 50, seq contíguos = True, vínculos errados = 0"
+  },
+  {
+   "name": "COMMITTED coerente: seq informado ao cliente = posição do pedido em R",
+   "ok": true,
+   "detail": "50 confirmações conferidas, divergentes = []"
+  },
+  {
+   "name": "Réplicas convergentes (conteúdo de R, revisão e HashKV iguais nos 3 membros)",
+   "ok": true,
+   "detail": "store1: contador=50 rev=51 digest=e7e101be68d177c3; store2: contador=50 rev=51 digest=e7e101be68d177c3; store3: contador=50 rev=51 digest=e7e101be68d177c3 | HashKV = [1417053836]"
+  },
+  {
+   "name": "Exclusão mútua em R (observador, Cluster Sync)",
+   "ok": true,
+   "detail": "sobreposições = 0"
+  },
+  {
+   "name": "Aplicados sem confirmação ao cliente",
+   "ok": true,
+   "detail": "0 [] (permitido pelo contrato: resultado desconhecido; o reenvio do mesmo request_id resolveria)"
+  },
+  {
+   "name": "Falha do cenário provocada",
+   "ok": true,
+   "detail": "ok"
+  }
+ ],
+ "metrics": {
+  "cenario": "m3-ack-lost",
+  "semente": 3,
+  "pedidos_planejados": 50,
+  "pedidos_concluidos": 50,
+  "estado_em_R": {
+   "aplicado_uma_vez": 50
+  },
+  "efeitos_repetidos": 0,
+  "confirmadas_perdidas": 0,
+  "reenvios_cliente": 0,
+  "respostas_unknown_ao_cliente": 0,
+  "tentativas_store": 54,
+  "tentativas_extra_store": 4,
+  "tentativas_resultado_desconhecido": 1,
+  "tentativas_nao_enviadas": 3,
+  "deduplicacoes": 1,
+  "conflitos_cas": 0,
+  "latencia_cliente_mediana_s": 0.017,
+  "latencia_cliente_p95_s": 0.422,
+  "latencia_cliente_max_s": 1.23,
+  "latencia_store_mediana_s": 0.006,
+  "latencia_store_p95_s": 0.41,
+  "tempo_total_s": 31.525,
+  "maior_intervalo_entre_commits_s": 2.472,
+  "falha": {
+   "recuperacao_app_s": 0.985,
+   "tempo_sem_atender_s": 2.472,
+   "eleicao_s": 0.821,
+   "novo_lider": "store1",
+   "lider_mantido": false,
+   "sem_quorum": false,
+   "reintegracao_alcance_s": 0.411,
+   "queda_ate_reintegracao_s": 8.16,
+   "pedido_da_falha": "c1-3",
+   "latencia_store_pedido_da_falha_s": 1.220003
+  },
+  "replicas": [
+   {
+    "endpoint": "store1",
+    "counter": 50,
+    "revision": 51,
+    "raft_term": 3,
+    "digest": "e7e101be68d177c3",
+    "member_id": "4a780942533fd54d"
+   },
+   {
+    "endpoint": "store2",
+    "counter": 50,
+    "revision": 51,
+    "raft_term": 3,
+    "digest": "e7e101be68d177c3",
+    "member_id": "1c4e7ca25097dc6a"
+   },
+   {
+    "endpoint": "store3",
+    "counter": 50,
+    "revision": 51,
+    "raft_term": 3,
+    "digest": "e7e101be68d177c3",
+    "member_id": "6d0cc35b72c5fadf"
+   }
+  ],
+  "status_final": [
+   {
+    "name": "store1",
+    "member_id": "4a780942533fd54d",
+    "leader": "4a780942533fd54d",
+    "raft_index": 61,
+    "raft_term": 3,
+    "revision": 51,
+    "version": "3.5.17",
+    "db_size": 49152
+   },
+   {
+    "name": "store2",
+    "member_id": "1c4e7ca25097dc6a",
+    "leader": "4a780942533fd54d",
+    "raft_index": 61,
+    "raft_term": 3,
+    "revision": 51,
+    "version": "3.5.17",
+    "db_size": 49152
+   },
+   {
+    "name": "store3",
+    "member_id": "6d0cc35b72c5fadf",
+    "leader": "4a780942533fd54d",
+    "raft_index": 61,
+    "raft_term": 3,
+    "revision": 51,
+    "version": "3.5.17",
+    "db_size": 49152
+   }
+  ],
+  "contador_final": 50
+ },
+ "timeline": [
+  {
+   "evento": "RUN_START",
+   "t_obs": 2421.002876,
+   "members": [
+    {
+     "name": "store1",
+     "member_id": "4a780942533fd54d",
+     "leader": "1c4e7ca25097dc6a",
+     "raft_index": 8,
+     "raft_term": 2,
+     "revision": 1,
+     "version": "3.5.17",
+     "db_size": 20480,
+     "leader_name": "store2"
+    },
+    {
+     "name": "store2",
+     "member_id": "1c4e7ca25097dc6a",
+     "leader": "1c4e7ca25097dc6a",
+     "raft_index": 8,
+     "raft_term": 2,
+     "revision": 1,
+     "version": "3.5.17",
+     "db_size": 20480,
+     "leader_name": "store2"
+    },
+    {
+     "name": "store3",
+     "member_id": "6d0cc35b72c5fadf",
+     "leader": "1c4e7ca25097dc6a",
+     "raft_index": 8,
+     "raft_term": 2,
+     "revision": 1,
+     "version": "3.5.17",
+     "db_size": 20480,
+     "leader_name": "store2"
+    }
+   ]
+  },
+  {
+   "evento": "FAULT_REQUEST",
+   "t_obs": 2431.648818,
+   "request_id": "c1-3"
+  },
+  {
+   "evento": "STEER",
+   "t_obs": 2431.654405,
+   "request_id": "c1-3"
+  },
+  {
+   "evento": "STATE_BEFORE",
+   "t_obs": 2431.661154,
+   "members": [
+    {
+     "name": "store1",
+     "member_id": "4a780942533fd54d",
+     "leader": "1c4e7ca25097dc6a",
+     "raft_index": 20,
+     "raft_term": 2,
+     "revision": 13,
+     "version": "3.5.17",
+     "db_size": 24576,
+     "leader_name": "store2"
+    },
+    {
+     "name": "store2",
+     "member_id": "1c4e7ca25097dc6a",
+     "leader": "1c4e7ca25097dc6a",
+     "raft_index": 20,
+     "raft_term": 2,
+     "revision": 13,
+     "version": "3.5.17",
+     "db_size": 24576,
+     "leader_name": "store2"
+    },
+    {
+     "name": "store3",
+     "member_id": "6d0cc35b72c5fadf",
+     "leader": "1c4e7ca25097dc6a",
+     "raft_index": 20,
+     "raft_term": 2,
+     "revision": 13,
+     "version": "3.5.17",
+     "db_size": 24576,
+     "leader_name": "store2"
+    }
+   ],
+   "leader": "store2"
+  },
+  {
+   "evento": "CRASH",
+   "t_obs": 2431.883243,
+   "members": [
+    "store2"
+   ],
+   "request_id": "c1-3"
+  },
+  {
+   "evento": "DIRECTIVE",
+   "t_obs": 2431.885062,
+   "request_id": "c1-3"
+  },
+  {
+   "evento": "LEADER_ELECTED",
+   "t_obs": 2432.708442,
+   "members": [
+    {
+     "name": "store1",
+     "member_id": "4a780942533fd54d",
+     "leader": "4a780942533fd54d",
+     "raft_index": 21,
+     "raft_term": 3,
+     "revision": 13,
+     "version": "3.5.17",
+     "db_size": 24576,
+     "leader_name": "store1"
+    },
+    {
+     "name": "store2",
+     "error": "<_InactiveRpcError of RPC that terminated with:\n\tstatus = StatusCode.UNAVAILABLE"
+    },
+    {
+     "name": "store3",
+     "member_id": "6d0cc35b72c5fadf",
+     "leader": "4a780942533fd54d",
+     "raft_index": 21,
+     "raft_term": 3,
+     "revision": 13,
+     "version": "3.5.17",
+     "db_size": 24576,
+     "leader_name": "store1"
+    }
+   ],
+   "leader": "store1",
+   "old_leader": "store2",
+   "election_s": 0.821,
+   "raft_term": 3
+  },
+  {
+   "evento": "REINTEGRATE",
+   "t_obs": 2440.043181,
+   "members": [
+    "store2"
+   ]
+  },
+  {
+   "evento": "CAUGHT_UP",
+   "t_obs": 2440.453744,
+   "members": [
+    "store2"
+   ],
+   "catch_up_s": 0.411
+  },
+  {
+   "evento": "CONVERGED",
+   "t_obs": 2458.233834,
+   "members": [
+    {
+     "name": "store1",
+     "member_id": "4a780942533fd54d",
+     "leader": "4a780942533fd54d",
+     "raft_index": 61,
+     "raft_term": 3,
+     "revision": 51,
+     "version": "3.5.17",
+     "db_size": 49152
+    },
+    {
+     "name": "store2",
+     "member_id": "1c4e7ca25097dc6a",
+     "leader": "4a780942533fd54d",
+     "raft_index": 61,
+     "raft_term": 3,
+     "revision": 51,
+     "version": "3.5.17",
+     "db_size": 49152
+    },
+    {
+     "name": "store3",
+     "member_id": "6d0cc35b72c5fadf",
+     "leader": "4a780942533fd54d",
+     "raft_index": 61,
+     "raft_term": 3,
+     "revision": 51,
+     "version": "3.5.17",
+     "db_size": 49152
+    }
+   ]
+  }
+ ],
+ "requests": [
+  {
+   "request_id": "c1-1",
+   "estado_em_R": "aplicado_uma_vez",
+   "vezes_no_historico": 1,
+   "seq": 3,
+   "confirmado": true,
+   "envios_cliente": 1,
+   "tentativas_store": 1,
+   "tentativas_desconhecidas": 0,
+   "deduplicado": false,
+   "replicas_contatadas": [
+    "store1"
+   ],
+   "membros_que_responderam": [
+    "4a780942533fd54d"
+   ],
+   "revisao": 4,
+   "raft_term": 2,
+   "latencia_cliente_s": 0.045202
+  },
+  {
+   "request_id": "c1-2",
+   "estado_em_R": "aplicado_uma_vez",
+   "vezes_no_historico": 1,
+   "seq": 6,
+   "confirmado": true,
+   "envios_cliente": 1,
+   "tentativas_store": 1,
+   "tentativas_desconhecidas": 0,
+   "deduplicado": false,
+   "replicas_contatadas": [
+    "store1"
+   ],
+   "membros_que_responderam": [
+    "4a780942533fd54d"
+   ],
+   "revisao": 7,
+   "raft_term": 2,
+   "latencia_cliente_s": 0.022887
+  },
+  {
+   "request_id": "c1-3",
+   "estado_em_R": "aplicado_uma_vez",
+   "vezes_no_historico": 1,
+   "seq": 12,
+   "confirmado": true,
+   "envios_cliente": 1,
+   "tentativas_store": 3,
+   "tentativas_desconhecidas": 1,
+   "deduplicado": true,
+   "replicas_contatadas": [
+    "store1",
+    "store2",
+    "store3"
+   ],
+   "membros_que_responderam": [
+    "1c4e7ca25097dc6a",
+    "4a780942533fd54d"
+   ],
+   "revisao": 13,
+   "raft_term": 3,
+   "latencia_cliente_s": 1.230345
+  },
+  {
+   "request_id": "c1-4",
+   "estado_em_R": "aplicado_uma_vez",
+   "vezes_no_historico": 1,
+   "seq": 17,
+   "confirmado": true,
+   "envios_cliente": 1,
+   "tentativas_store": 1,
+   "tentativas_desconhecidas": 0,
+   "deduplicado": false,
+   "replicas_contatadas": [
+    "store1"
+   ],
+   "membros_que_responderam": [
+    "4a780942533fd54d"
+   ],
+   "revisao": 18,
+   "raft_term": 3,
+   "latencia_cliente_s": 0.01642
+  },
+  {
+   "request_id": "c1-5",
+   "estado_em_R": "aplicado_uma_vez",
+   "vezes_no_historico": 1,
+   "seq": 20,
+   "confirmado": true,
+   "envios_cliente": 1,
+   "tentativas_store": 1,
+   "tentativas_desconhecidas": 0,
+   "deduplicado": false,
+   "replicas_contatadas": [
+    "store1"
+   ],
+   "membros_que_responderam": [
+    "4a780942533fd54d"
+   ],
+   "revisao": 21,
+   "raft_term": 3,
+   "latencia_cliente_s": 0.015936
+  },
+  {
+   "request_id": "c1-6",
+   "estado_em_R": "aplicado_uma_vez",
+   "vezes_no_historico": 1,
+   "seq": 26,
+   "confirmado": true,
+   "envios_cliente": 1,
+   "tentativas_store": 1,
+   "tentativas_desconhecidas": 0,
+   "deduplicado": false,
+   "replicas_contatadas": [
+    "store1"
+   ],
+   "membros_que_responderam": [
+    "4a780942533fd54d"
+   ],
+   "revisao": 27,
+   "raft_term": 3,
+   "latencia_cliente_s": 0.017006
+  },
+  {
+   "request_id": "c1-7",
+   "estado_em_R": "aplicado_uma_vez",
+   "vezes_no_historico": 1,
+   "seq": 30,
+   "confirmado": true,
+   "envios_cliente": 1,
+   "tentativas_store": 1,
+   "tentativas_desconhecidas": 0,
+   "deduplicado": false,
+   "replicas_contatadas": [
+    "store1"
+   ],
+   "membros_que_responderam": [
+    "4a780942533fd54d"
+   ],
+   "revisao": 31,
+   "raft_term": 3,
+   "latencia_cliente_s": 0.014501
+  },
+  {
+   "request_id": "c1-8",
+   "estado_em_R": "aplicado_uma_vez",
+   "vezes_no_historico": 1,
+   "seq": 31,
+   "confirmado": true,
+   "envios_cliente": 1,
+   "tentativas_store": 1,
+   "tentativas_desconhecidas": 0,
+   "deduplicado": false,
+   "replicas_contatadas": [
+    "store1"
+   ],
+   "membros_que_responderam": [
+    "4a780942533fd54d"
+   ],
+   "revisao": 32,
+   "raft_term": 3,
+   "latencia_cliente_s": 0.015999
+  },
+  {
+   "request_id": "c1-9",
+   "estado_em_R": "aplicado_uma_vez",
+   "vezes_no_historico": 1,
+   "seq": 36,
+   "confirmado": true,
+   "envios_cliente": 1,
+   "tentativas_store": 1,
+   "tentativas_desconhecidas": 0,
+   "deduplicado": false,
+   "replicas_contatadas": [
+    "store1"
+   ],
+   "membros_que_responderam": [
+    "4a780942533fd54d"
+   ],
+   "revisao": 37,
+   "raft_term": 3,
+   "latencia_cliente_s": 0.014865
+  },
+  {
+   "request_id": "c1-10",
+   "estado_em_R": "aplicado_uma_vez",
+   "vezes_no_historico": 1,
+   "seq": 44,
+   "confirmado": true,
+   "envios_cliente": 1,
+   "tentativas_store": 1,
+   "tentativas_desconhecidas": 0,
+   "deduplicado": false,
+   "replicas_contatadas": [
+    "store1"
+   ],
+   "membros_que_responderam": [
+    "4a780942533fd54d"
+   ],
+   "revisao": 45,
+   "raft_term": 3,
+   "latencia_cliente_s": 0.015638
+  },
+  {
+   "request_id": "c2-1",
+   "estado_em_R": "aplicado_uma_vez",
+   "vezes_no_historico": 1,
+   "seq": 5,
+   "confirmado": true,
+   "envios_cliente": 1,
+   "tentativas_store": 1,
+   "tentativas_desconhecidas": 0,
+   "deduplicado": false,
+   "replicas_contatadas": [
+    "store2"
+   ],
+   "membros_que_responderam": [
+    "1c4e7ca25097dc6a"
+   ],
+   "revisao": 6,
+   "raft_term": 2,
+   "latencia_cliente_s": 0.068095
+  },
+  {
+   "request_id": "c2-2",
+   "estado_em_R": "aplicado_uma_vez",
+   "vezes_no_historico": 1,
+   "seq": 10,
+   "confirmado": true,
+   "envios_cliente": 1,
+   "tentativas_store": 1,
+   "tentativas_desconhecidas": 0,
+   "deduplicado": false,
+   "replicas_contatadas": [
+    "store2"
+   ],
+   "membros_que_responderam": [
+    "1c4e7ca25097dc6a"
+   ],
+   "revisao": 11,
+   "raft_term": 2,
+   "latencia_cliente_s": 0.025225
+  },
+  {
+   "request_id": "c2-3",
+   "estado_em_R": "aplicado_uma_vez",
+   "vezes_no_historico": 1,
+   "seq": 13,
+   "confirmado": true,
+   "envios_cliente": 1,
+   "tentativas_store": 2,
+   "tentativas_desconhecidas": 0,
+   "deduplicado": false,
+   "replicas_contatadas": [
+    "store2",
+    "store3"
+   ],
+   "membros_que_responderam": [
+    "6d0cc35b72c5fadf"
+   ],
+   "revisao": 14,
+   "raft_term": 3,
+   "latencia_cliente_s": 1.160292
+  },
+  {
+   "request_id": "c2-4",
+   "estado_em_R": "aplicado_uma_vez",
+   "vezes_no_historico": 1,
+   "seq": 19,
+   "confirmado": true,
+   "envios_cliente": 1,
+   "tentativas_store": 1,
+   "tentativas_desconhecidas": 0,
+   "deduplicado": false,
+   "replicas_contatadas": [
+    "store3"
+   ],
+   "membros_que_responderam": [
+    "6d0cc35b72c5fadf"
+   ],
+   "revisao": 20,
+   "raft_term": 3,
+   "latencia_cliente_s": 0.014005
+  },
+  {
+   "request_id": "c2-5",
+   "estado_em_R": "aplicado_uma_vez",
+   "vezes_no_historico": 1,
+   "seq": 24,
+   "confirmado": true,
+   "envios_cliente": 1,
+   "tentativas_store": 1,
+   "tentativas_desconhecidas": 0,
+   "deduplicado": false,
+   "replicas_contatadas": [
+    "store3"
+   ],
+   "membros_que_responderam": [
+    "6d0cc35b72c5fadf"
+   ],
+   "revisao": 25,
+   "raft_term": 3,
+   "latencia_cliente_s": 0.016114
+  },
+  {
+   "request_id": "c2-6",
+   "estado_em_R": "aplicado_uma_vez",
+   "vezes_no_historico": 1,
+   "seq": 29,
+   "confirmado": true,
+   "envios_cliente": 1,
+   "tentativas_store": 1,
+   "tentativas_desconhecidas": 0,
+   "deduplicado": false,
+   "replicas_contatadas": [
+    "store3"
+   ],
+   "membros_que_responderam": [
+    "6d0cc35b72c5fadf"
+   ],
+   "revisao": 30,
+   "raft_term": 3,
+   "latencia_cliente_s": 0.01489
+  },
+  {
+   "request_id": "c2-7",
+   "estado_em_R": "aplicado_uma_vez",
+   "vezes_no_historico": 1,
+   "seq": 34,
+   "confirmado": true,
+   "envios_cliente": 1,
+   "tentativas_store": 1,
+   "tentativas_desconhecidas": 0,
+   "deduplicado": false,
+   "replicas_contatadas": [
+    "store3"
+   ],
+   "membros_que_responderam": [
+    "6d0cc35b72c5fadf"
+   ],
+   "revisao": 35,
+   "raft_term": 3,
+   "latencia_cliente_s": 0.015863
+  },
+  {
+   "request_id": "c2-8",
+   "estado_em_R": "aplicado_uma_vez",
+   "vezes_no_historico": 1,
+   "seq": 40,
+   "confirmado": true,
+   "envios_cliente": 1,
+   "tentativas_store": 1,
+   "tentativas_desconhecidas": 0,
+   "deduplicado": false,
+   "replicas_contatadas": [
+    "store3"
+   ],
+   "membros_que_responderam": [
+    "6d0cc35b72c5fadf"
+   ],
+   "revisao": 41,
+   "raft_term": 3,
+   "latencia_cliente_s": 0.015621
+  },
+  {
+   "request_id": "c2-9",
+   "estado_em_R": "aplicado_uma_vez",
+   "vezes_no_historico": 1,
+   "seq": 43,
+   "confirmado": true,
+   "envios_cliente": 1,
+   "tentativas_store": 1,
+   "tentativas_desconhecidas": 0,
+   "deduplicado": false,
+   "replicas_contatadas": [
+    "store3"
+   ],
+   "membros_que_responderam": [
+    "6d0cc35b72c5fadf"
+   ],
+   "revisao": 44,
+   "raft_term": 3,
+   "latencia_cliente_s": 0.016035
+  },
+  {
+   "request_id": "c2-10",
+   "estado_em_R": "aplicado_uma_vez",
+   "vezes_no_historico": 1,
+   "seq": 46,
+   "confirmado": true,
+   "envios_cliente": 1,
+   "tentativas_store": 1,
+   "tentativas_desconhecidas": 0,
+   "deduplicado": false,
+   "replicas_contatadas": [
+    "store3"
+   ],
+   "membros_que_responderam": [
+    "6d0cc35b72c5fadf"
+   ],
+   "revisao": 47,
+   "raft_term": 3,
+   "latencia_cliente_s": 0.014431
+  },
+  {
+   "request_id": "c3-1",
+   "estado_em_R": "aplicado_uma_vez",
+   "vezes_no_historico": 1,
+   "seq": 2,
+   "confirmado": true,
+   "envios_cliente": 1,
+   "tentativas_store": 1,
+   "tentativas_desconhecidas": 0,
+   "deduplicado": false,
+   "replicas_contatadas": [
+    "store3"
+   ],
+   "membros_que_responderam": [
+    "6d0cc35b72c5fadf"
+   ],
+   "revisao": 3,
+   "raft_term": 2,
+   "latencia_cliente_s": 0.031795
+  },
+  {
+   "request_id": "c3-2",
+   "estado_em_R": "aplicado_uma_vez",
+   "vezes_no_historico": 1,
+   "seq": 11,
+   "confirmado": true,
+   "envios_cliente": 1,
+   "tentativas_store": 1,
+   "tentativas_desconhecidas": 0,
+   "deduplicado": false,
+   "replicas_contatadas": [
+    "store3"
+   ],
+   "membros_que_responderam": [
+    "6d0cc35b72c5fadf"
+   ],
+   "revisao": 12,
+   "raft_term": 2,
+   "latencia_cliente_s": 0.02091
+  },
+  {
+   "request_id": "c3-3",
+   "estado_em_R": "aplicado_uma_vez",
+   "vezes_no_historico": 1,
+   "seq": 16,
+   "confirmado": true,
+   "envios_cliente": 1,
+   "tentativas_store": 1,
+   "tentativas_desconhecidas": 0,
+   "deduplicado": false,
+   "replicas_contatadas": [
+    "store3"
+   ],
+   "membros_que_responderam": [
+    "6d0cc35b72c5fadf"
+   ],
+   "revisao": 17,
+   "raft_term": 3,
+   "latencia_cliente_s": 0.01708
+  },
+  {
+   "request_id": "c3-4",
+   "estado_em_R": "aplicado_uma_vez",
+   "vezes_no_historico": 1,
+   "seq": 25,
+   "confirmado": true,
+   "envios_cliente": 1,
+   "tentativas_store": 1,
+   "tentativas_desconhecidas": 0,
+   "deduplicado": false,
+   "replicas_contatadas": [
+    "store3"
+   ],
+   "membros_que_responderam": [
+    "6d0cc35b72c5fadf"
+   ],
+   "revisao": 26,
+   "raft_term": 3,
+   "latencia_cliente_s": 0.016482
+  },
+  {
+   "request_id": "c3-5",
+   "estado_em_R": "aplicado_uma_vez",
+   "vezes_no_historico": 1,
+   "seq": 33,
+   "confirmado": true,
+   "envios_cliente": 1,
+   "tentativas_store": 1,
+   "tentativas_desconhecidas": 0,
+   "deduplicado": false,
+   "replicas_contatadas": [
+    "store3"
+   ],
+   "membros_que_responderam": [
+    "6d0cc35b72c5fadf"
+   ],
+   "revisao": 34,
+   "raft_term": 3,
+   "latencia_cliente_s": 0.018088
+  },
+  {
+   "request_id": "c3-6",
+   "estado_em_R": "aplicado_uma_vez",
+   "vezes_no_historico": 1,
+   "seq": 38,
+   "confirmado": true,
+   "envios_cliente": 1,
+   "tentativas_store": 1,
+   "tentativas_desconhecidas": 0,
+   "deduplicado": false,
+   "replicas_contatadas": [
+    "store3"
+   ],
+   "membros_que_responderam": [
+    "6d0cc35b72c5fadf"
+   ],
+   "revisao": 39,
+   "raft_term": 3,
+   "latencia_cliente_s": 0.015347
+  },
+  {
+   "request_id": "c3-7",
+   "estado_em_R": "aplicado_uma_vez",
+   "vezes_no_historico": 1,
+   "seq": 42,
+   "confirmado": true,
+   "envios_cliente": 1,
+   "tentativas_store": 1,
+   "tentativas_desconhecidas": 0,
+   "deduplicado": false,
+   "replicas_contatadas": [
+    "store3"
+   ],
+   "membros_que_responderam": [
+    "6d0cc35b72c5fadf"
+   ],
+   "revisao": 43,
+   "raft_term": 3,
+   "latencia_cliente_s": 0.014999
+  },
+  {
+   "request_id": "c3-8",
+   "estado_em_R": "aplicado_uma_vez",
+   "vezes_no_historico": 1,
+   "seq": 47,
+   "confirmado": true,
+   "envios_cliente": 1,
+   "tentativas_store": 1,
+   "tentativas_desconhecidas": 0,
+   "deduplicado": false,
+   "replicas_contatadas": [
+    "store3"
+   ],
+   "membros_que_responderam": [
+    "6d0cc35b72c5fadf"
+   ],
+   "revisao": 48,
+   "raft_term": 3,
+   "latencia_cliente_s": 0.01748
+  },
+  {
+   "request_id": "c3-9",
+   "estado_em_R": "aplicado_uma_vez",
+   "vezes_no_historico": 1,
+   "seq": 48,
+   "confirmado": true,
+   "envios_cliente": 1,
+   "tentativas_store": 1,
+   "tentativas_desconhecidas": 0,
+   "deduplicado": false,
+   "replicas_contatadas": [
+    "store3"
+   ],
+   "membros_que_responderam": [
+    "6d0cc35b72c5fadf"
+   ],
+   "revisao": 49,
+   "raft_term": 3,
+   "latencia_cliente_s": 0.015802
+  },
+  {
+   "request_id": "c3-10",
+   "estado_em_R": "aplicado_uma_vez",
+   "vezes_no_historico": 1,
+   "seq": 50,
+   "confirmado": true,
+   "envios_cliente": 1,
+   "tentativas_store": 1,
+   "tentativas_desconhecidas": 0,
+   "deduplicado": false,
+   "replicas_contatadas": [
+    "store3"
+   ],
+   "membros_que_responderam": [
+    "6d0cc35b72c5fadf"
+   ],
+   "revisao": 51,
+   "raft_term": 3,
+   "latencia_cliente_s": 0.01704
+  },
+  {
+   "request_id": "c4-1",
+   "estado_em_R": "aplicado_uma_vez",
+   "vezes_no_historico": 1,
+   "seq": 1,
+   "confirmado": true,
+   "envios_cliente": 1,
+   "tentativas_store": 1,
+   "tentativas_desconhecidas": 0,
+   "deduplicado": false,
+   "replicas_contatadas": [
+    "store1"
+   ],
+   "membros_que_responderam": [
+    "4a780942533fd54d"
+   ],
+   "revisao": 2,
+   "raft_term": 2,
+   "latencia_cliente_s": 0.020259
+  },
+  {
+   "request_id": "c4-2",
+   "estado_em_R": "aplicado_uma_vez",
+   "vezes_no_historico": 1,
+   "seq": 9,
+   "confirmado": true,
+   "envios_cliente": 1,
+   "tentativas_store": 1,
+   "tentativas_desconhecidas": 0,
+   "deduplicado": false,
+   "replicas_contatadas": [
+    "store1"
+   ],
+   "membros_que_responderam": [
+    "4a780942533fd54d"
+   ],
+   "revisao": 10,
+   "raft_term": 2,
+   "latencia_cliente_s": 0.023728
+  },
+  {
+   "request_id": "c4-3",
+   "estado_em_R": "aplicado_uma_vez",
+   "vezes_no_historico": 1,
+   "seq": 14,
+   "confirmado": true,
+   "envios_cliente": 1,
+   "tentativas_store": 1,
+   "tentativas_desconhecidas": 0,
+   "deduplicado": false,
+   "replicas_contatadas": [
+    "store1"
+   ],
+   "membros_que_responderam": [
+    "4a780942533fd54d"
+   ],
+   "revisao": 15,
+   "raft_term": 3,
+   "latencia_cliente_s": 0.020104
+  },
+  {
+   "request_id": "c4-4",
+   "estado_em_R": "aplicado_uma_vez",
+   "vezes_no_historico": 1,
+   "seq": 18,
+   "confirmado": true,
+   "envios_cliente": 1,
+   "tentativas_store": 1,
+   "tentativas_desconhecidas": 0,
+   "deduplicado": false,
+   "replicas_contatadas": [
+    "store1"
+   ],
+   "membros_que_responderam": [
+    "4a780942533fd54d"
+   ],
+   "revisao": 19,
+   "raft_term": 3,
+   "latencia_cliente_s": 0.016574
+  },
+  {
+   "request_id": "c4-5",
+   "estado_em_R": "aplicado_uma_vez",
+   "vezes_no_historico": 1,
+   "seq": 22,
+   "confirmado": true,
+   "envios_cliente": 1,
+   "tentativas_store": 1,
+   "tentativas_desconhecidas": 0,
+   "deduplicado": false,
+   "replicas_contatadas": [
+    "store1"
+   ],
+   "membros_que_responderam": [
+    "4a780942533fd54d"
+   ],
+   "revisao": 23,
+   "raft_term": 3,
+   "latencia_cliente_s": 0.017645
+  },
+  {
+   "request_id": "c4-6",
+   "estado_em_R": "aplicado_uma_vez",
+   "vezes_no_historico": 1,
+   "seq": 28,
+   "confirmado": true,
+   "envios_cliente": 1,
+   "tentativas_store": 1,
+   "tentativas_desconhecidas": 0,
+   "deduplicado": false,
+   "replicas_contatadas": [
+    "store1"
+   ],
+   "membros_que_responderam": [
+    "4a780942533fd54d"
+   ],
+   "revisao": 29,
+   "raft_term": 3,
+   "latencia_cliente_s": 0.01443
+  },
+  {
+   "request_id": "c4-7",
+   "estado_em_R": "aplicado_uma_vez",
+   "vezes_no_historico": 1,
+   "seq": 35,
+   "confirmado": true,
+   "envios_cliente": 1,
+   "tentativas_store": 1,
+   "tentativas_desconhecidas": 0,
+   "deduplicado": false,
+   "replicas_contatadas": [
+    "store1"
+   ],
+   "membros_que_responderam": [
+    "4a780942533fd54d"
+   ],
+   "revisao": 36,
+   "raft_term": 3,
+   "latencia_cliente_s": 0.01513
+  },
+  {
+   "request_id": "c4-8",
+   "estado_em_R": "aplicado_uma_vez",
+   "vezes_no_historico": 1,
+   "seq": 39,
+   "confirmado": true,
+   "envios_cliente": 1,
+   "tentativas_store": 1,
+   "tentativas_desconhecidas": 0,
+   "deduplicado": false,
+   "replicas_contatadas": [
+    "store1"
+   ],
+   "membros_que_responderam": [
+    "4a780942533fd54d"
+   ],
+   "revisao": 40,
+   "raft_term": 3,
+   "latencia_cliente_s": 0.015708
+  },
+  {
+   "request_id": "c4-9",
+   "estado_em_R": "aplicado_uma_vez",
+   "vezes_no_historico": 1,
+   "seq": 45,
+   "confirmado": true,
+   "envios_cliente": 1,
+   "tentativas_store": 1,
+   "tentativas_desconhecidas": 0,
+   "deduplicado": false,
+   "replicas_contatadas": [
+    "store1"
+   ],
+   "membros_que_responderam": [
+    "4a780942533fd54d"
+   ],
+   "revisao": 46,
+   "raft_term": 3,
+   "latencia_cliente_s": 0.01598
+  },
+  {
+   "request_id": "c4-10",
+   "estado_em_R": "aplicado_uma_vez",
+   "vezes_no_historico": 1,
+   "seq": 49,
+   "confirmado": true,
+   "envios_cliente": 1,
+   "tentativas_store": 1,
+   "tentativas_desconhecidas": 0,
+   "deduplicado": false,
+   "replicas_contatadas": [
+    "store1"
+   ],
+   "membros_que_responderam": [
+    "4a780942533fd54d"
+   ],
+   "revisao": 50,
+   "raft_term": 3,
+   "latencia_cliente_s": 0.015075
+  },
+  {
+   "request_id": "c5-1",
+   "estado_em_R": "aplicado_uma_vez",
+   "vezes_no_historico": 1,
+   "seq": 4,
+   "confirmado": true,
+   "envios_cliente": 1,
+   "tentativas_store": 1,
+   "tentativas_desconhecidas": 0,
+   "deduplicado": false,
+   "replicas_contatadas": [
+    "store2"
+   ],
+   "membros_que_responderam": [
+    "1c4e7ca25097dc6a"
+   ],
+   "revisao": 5,
+   "raft_term": 2,
+   "latencia_cliente_s": 0.05658
+  },
+  {
+   "request_id": "c5-2",
+   "estado_em_R": "aplicado_uma_vez",
+   "vezes_no_historico": 1,
+   "seq": 7,
+   "confirmado": true,
+   "envios_cliente": 1,
+   "tentativas_store": 1,
+   "tentativas_desconhecidas": 0,
+   "deduplicado": false,
+   "replicas_contatadas": [
+    "store2"
+   ],
+   "membros_que_responderam": [
+    "1c4e7ca25097dc6a"
+   ],
+   "revisao": 8,
+   "raft_term": 2,
+   "latencia_cliente_s": 0.019208
+  },
+  {
+   "request_id": "c5-3",
+   "estado_em_R": "aplicado_uma_vez",
+   "vezes_no_historico": 1,
+   "seq": 8,
+   "confirmado": true,
+   "envios_cliente": 1,
+   "tentativas_store": 1,
+   "tentativas_desconhecidas": 0,
+   "deduplicado": false,
+   "replicas_contatadas": [
+    "store2"
+   ],
+   "membros_que_responderam": [
+    "1c4e7ca25097dc6a"
+   ],
+   "revisao": 9,
+   "raft_term": 2,
+   "latencia_cliente_s": 0.025251
+  },
+  {
+   "request_id": "c5-4",
+   "estado_em_R": "aplicado_uma_vez",
+   "vezes_no_historico": 1,
+   "seq": 15,
+   "confirmado": true,
+   "envios_cliente": 1,
+   "tentativas_store": 2,
+   "tentativas_desconhecidas": 0,
+   "deduplicado": false,
+   "replicas_contatadas": [
+    "store2",
+    "store3"
+   ],
+   "membros_que_responderam": [
+    "6d0cc35b72c5fadf"
+   ],
+   "revisao": 16,
+   "raft_term": 3,
+   "latencia_cliente_s": 0.421504
+  },
+  {
+   "request_id": "c5-5",
+   "estado_em_R": "aplicado_uma_vez",
+   "vezes_no_historico": 1,
+   "seq": 21,
+   "confirmado": true,
+   "envios_cliente": 1,
+   "tentativas_store": 1,
+   "tentativas_desconhecidas": 0,
+   "deduplicado": false,
+   "replicas_contatadas": [
+    "store3"
+   ],
+   "membros_que_responderam": [
+    "6d0cc35b72c5fadf"
+   ],
+   "revisao": 22,
+   "raft_term": 3,
+   "latencia_cliente_s": 0.017143
+  },
+  {
+   "request_id": "c5-6",
+   "estado_em_R": "aplicado_uma_vez",
+   "vezes_no_historico": 1,
+   "seq": 23,
+   "confirmado": true,
+   "envios_cliente": 1,
+   "tentativas_store": 1,
+   "tentativas_desconhecidas": 0,
+   "deduplicado": false,
+   "replicas_contatadas": [
+    "store3"
+   ],
+   "membros_que_responderam": [
+    "6d0cc35b72c5fadf"
+   ],
+   "revisao": 24,
+   "raft_term": 3,
+   "latencia_cliente_s": 0.015831
+  },
+  {
+   "request_id": "c5-7",
+   "estado_em_R": "aplicado_uma_vez",
+   "vezes_no_historico": 1,
+   "seq": 27,
+   "confirmado": true,
+   "envios_cliente": 1,
+   "tentativas_store": 1,
+   "tentativas_desconhecidas": 0,
+   "deduplicado": false,
+   "replicas_contatadas": [
+    "store3"
+   ],
+   "membros_que_responderam": [
+    "6d0cc35b72c5fadf"
+   ],
+   "revisao": 28,
+   "raft_term": 3,
+   "latencia_cliente_s": 0.019247
+  },
+  {
+   "request_id": "c5-8",
+   "estado_em_R": "aplicado_uma_vez",
+   "vezes_no_historico": 1,
+   "seq": 32,
+   "confirmado": true,
+   "envios_cliente": 1,
+   "tentativas_store": 1,
+   "tentativas_desconhecidas": 0,
+   "deduplicado": false,
+   "replicas_contatadas": [
+    "store3"
+   ],
+   "membros_que_responderam": [
+    "6d0cc35b72c5fadf"
+   ],
+   "revisao": 33,
+   "raft_term": 3,
+   "latencia_cliente_s": 0.017211
+  },
+  {
+   "request_id": "c5-9",
+   "estado_em_R": "aplicado_uma_vez",
+   "vezes_no_historico": 1,
+   "seq": 37,
+   "confirmado": true,
+   "envios_cliente": 1,
+   "tentativas_store": 1,
+   "tentativas_desconhecidas": 0,
+   "deduplicado": false,
+   "replicas_contatadas": [
+    "store3"
+   ],
+   "membros_que_responderam": [
+    "6d0cc35b72c5fadf"
+   ],
+   "revisao": 38,
+   "raft_term": 3,
+   "latencia_cliente_s": 0.016464
+  },
+  {
+   "request_id": "c5-10",
+   "estado_em_R": "aplicado_uma_vez",
+   "vezes_no_historico": 1,
+   "seq": 41,
+   "confirmado": true,
+   "envios_cliente": 1,
+   "tentativas_store": 1,
+   "tentativas_desconhecidas": 0,
+   "deduplicado": false,
+   "replicas_contatadas": [
+    "store3"
+   ],
+   "membros_que_responderam": [
+    "6d0cc35b72c5fadf"
+   ],
+   "revisao": 42,
+   "raft_term": 3,
+   "latencia_cliente_s": 0.016821
+  }
+ ]
+}

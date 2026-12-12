@@ -65,9 +65,19 @@ class Observer:
             self.seq += 1
             del r["active"][rid]
             r["ends"] += 1
+            # TP3: resultado da escrita em R (APPLIED/DUPLICATE/UNKNOWN) e a posição de R em que foi aplicada
+            extra = {"outcome": rec["outcome"], "store_seq": rec.get("seq")} if "outcome" in rec else {}
             self.log.log("END", seq=self.seq, resource=resource, limit=r["limit"], request_id=rid,
-                         node=rec.get("node"), client=rec.get("client"), active=len(r["active"]))
+                         node=rec.get("node"), client=rec.get("client"), active=len(r["active"]), **extra)
             return {"seq": self.seq, "active": len(r["active"])}
+
+    def event(self, rec: dict) -> dict:
+        """TP3: eventos do controlador de falhas (queda, isolamento, eleição, reintegração), registrados no
+        MESMO relógio dos BEGIN/END para medir indisponibilidade e recuperação sem comparar relógios."""
+        with self._lock:
+            self.seq += 1
+            self.log.log("EVENT", seq=self.seq, **rec)
+            return {"seq": self.seq}
 
     def stats(self) -> dict:
         with self._lock:
@@ -112,6 +122,8 @@ def make_handler(obs: Observer):
                 self._reply(200, obs.begin(body))
             elif self.path == "/end":
                 self._reply(200, obs.end(body))
+            elif self.path == "/event":
+                self._reply(200, obs.event(body))
             else:
                 self._reply(404, {"error": "not found"})
 

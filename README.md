@@ -1,5 +1,9 @@
 # TP2 — Sincronização em Sistemas Distribuídos (BCC362)
 
+> **TP3** (Cluster Store replicado em etcd com 3 membros, deduplicação e falhas F2): veja
+> [`README-TP3.md`](README-TP3.md) e [`evidencias/tp3/`](evidencias/tp3/). Este README documenta o Cluster Sync (TP2),
+> que o TP3 reutiliza sem alterações no mutex.
+
 Trilha **B3 — etcd**: exclusão mútua sobre um recurso hipotético `R`, coordenada pelo mutex da
 **API de concorrência do etcd** (sessão = **lease**, fila por **create_revision**, espera por **watch**),
 com observador independente para verificar a propriedade. Há dois modos de sincronização (`--sync`):
@@ -300,6 +304,7 @@ git add evidencias && git commit -m "Evidências dos experimentos"
 ```
 clustersync/   mutex.py (receita etcd) · semaphore.py (extensão) · node.py · client.py · observer.py · logutil.py · http_util.py · config.py
 scripts/       run_experiment.py · run_series.sh · verify.py · collect_evidence.py · show_queue.py · gen_compose.py
+TP3:           clustersync/store.py · scripts/tp3_*.py · scripts/tp3_series.sh · scripts/show_store.py · docker-compose.tp3.yml (README-TP3.md)
 Dockerfile · docker-compose.yml · requirements.txt
 logs/ (ignorado pelo git)   evidencias/ (logs selecionados para a entrega)
 ```

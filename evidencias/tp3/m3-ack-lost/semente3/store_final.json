@@ -1,0 +1,2920 @@
+{
+ "members": {
+  "1c4e7ca25097dc6a": "store2",
+  "4a780942533fd54d": "store1",
+  "6d0cc35b72c5fadf": "store3"
+ },
+ "status": [
+  {
+   "name": "store1",
+   "member_id": "4a780942533fd54d",
+   "leader": "4a780942533fd54d",
+   "raft_index": 61,
+   "raft_term": 3,
+   "revision": 51,
+   "version": "3.5.17",
+   "db_size": 49152
+  },
+  {
+   "name": "store2",
+   "member_id": "1c4e7ca25097dc6a",
+   "leader": "4a780942533fd54d",
+   "raft_index": 61,
+   "raft_term": 3,
+   "revision": 51,
+   "version": "3.5.17",
+   "db_size": 49152
+  },
+  {
+   "name": "store3",
+   "member_id": "6d0cc35b72c5fadf",
+   "leader": "4a780942533fd54d",
+   "raft_index": 61,
+   "raft_term": 3,
+   "revision": 51,
+   "version": "3.5.17",
+   "db_size": 49152
+  }
+ ],
+ "linearizable": {
+  "endpoint": "store1",
+  "serializable": false,
+  "member_id": "4a780942533fd54d",
+  "revision": 51,
+  "raft_term": 3,
+  "counter": 50,
+  "applied": {
+   "c1-1": {
+    "request_id": "c1-1",
+    "client": "c1",
+    "node": "node1",
+    "seq": 3,
+    "mod_revision": 4
+   },
+   "c1-10": {
+    "request_id": "c1-10",
+    "client": "c1",
+    "node": "node1",
+    "seq": 44,
+    "mod_revision": 45
+   },
+   "c1-2": {
+    "request_id": "c1-2",
+    "client": "c1",
+    "node": "node1",
+    "seq": 6,
+    "mod_revision": 7
+   },
+   "c1-3": {
+    "request_id": "c1-3",
+    "client": "c1",
+    "node": "node1",
+    "seq": 12,
+    "mod_revision": 13
+   },
+   "c1-4": {
+    "request_id": "c1-4",
+    "client": "c1",
+    "node": "node1",
+    "seq": 17,
+    "mod_revision": 18
+   },
+   "c1-5": {
+    "request_id": "c1-5",
+    "client": "c1",
+    "node": "node1",
+    "seq": 20,
+    "mod_revision": 21
+   },
+   "c1-6": {
+    "request_id": "c1-6",
+    "client": "c1",
+    "node": "node1",
+    "seq": 26,
+    "mod_revision": 27
+   },
+   "c1-7": {
+    "request_id": "c1-7",
+    "client": "c1",
+    "node": "node1",
+    "seq": 30,
+    "mod_revision": 31
+   },
+   "c1-8": {
+    "request_id": "c1-8",
+    "client": "c1",
+    "node": "node1",
+    "seq": 31,
+    "mod_revision": 32
+   },
+   "c1-9": {
+    "request_id": "c1-9",
+    "client": "c1",
+    "node": "node1",
+    "seq": 36,
+    "mod_revision": 37
+   },
+   "c2-1": {
+    "request_id": "c2-1",
+    "client": "c2",
+    "node": "node2",
+    "seq": 5,
+    "mod_revision": 6
+   },
+   "c2-10": {
+    "request_id": "c2-10",
+    "client": "c2",
+    "node": "node2",
+    "seq": 46,
+    "mod_revision": 47
+   },
+   "c2-2": {
+    "request_id": "c2-2",
+    "client": "c2",
+    "node": "node2",
+    "seq": 10,
+    "mod_revision": 11
+   },
+   "c2-3": {
+    "request_id": "c2-3",
+    "client": "c2",
+    "node": "node2",
+    "seq": 13,
+    "mod_revision": 14
+   },
+   "c2-4": {
+    "request_id": "c2-4",
+    "client": "c2",
+    "node": "node2",
+    "seq": 19,
+    "mod_revision": 20
+   },
+   "c2-5": {
+    "request_id": "c2-5",
+    "client": "c2",
+    "node": "node2",
+    "seq": 24,
+    "mod_revision": 25
+   },
+   "c2-6": {
+    "request_id": "c2-6",
+    "client": "c2",
+    "node": "node2",
+    "seq": 29,
+    "mod_revision": 30
+   },
+   "c2-7": {
+    "request_id": "c2-7",
+    "client": "c2",
+    "node": "node2",
+    "seq": 34,
+    "mod_revision": 35
+   },
+   "c2-8": {
+    "request_id": "c2-8",
+    "client": "c2",
+    "node": "node2",
+    "seq": 40,
+    "mod_revision": 41
+   },
+   "c2-9": {
+    "request_id": "c2-9",
+    "client": "c2",
+    "node": "node2",
+    "seq": 43,
+    "mod_revision": 44
+   },
+   "c3-1": {
+    "request_id": "c3-1",
+    "client": "c3",
+    "node": "node3",
+    "seq": 2,
+    "mod_revision": 3
+   },
+   "c3-10": {
+    "request_id": "c3-10",
+    "client": "c3",
+    "node": "node3",
+    "seq": 50,
+    "mod_revision": 51
+   },
+   "c3-2": {
+    "request_id": "c3-2",
+    "client": "c3",
+    "node": "node3",
+    "seq": 11,
+    "mod_revision": 12
+   },
+   "c3-3": {
+    "request_id": "c3-3",
+    "client": "c3",
+    "node": "node3",
+    "seq": 16,
+    "mod_revision": 17
+   },
+   "c3-4": {
+    "request_id": "c3-4",
+    "client": "c3",
+    "node": "node3",
+    "seq": 25,
+    "mod_revision": 26
+   },
+   "c3-5": {
+    "request_id": "c3-5",
+    "client": "c3",
+    "node": "node3",
+    "seq": 33,
+    "mod_revision": 34
+   },
+   "c3-6": {
+    "request_id": "c3-6",
+    "client": "c3",
+    "node": "node3",
+    "seq": 38,
+    "mod_revision": 39
+   },
+   "c3-7": {
+    "request_id": "c3-7",
+    "client": "c3",
+    "node": "node3",
+    "seq": 42,
+    "mod_revision": 43
+   },
+   "c3-8": {
+    "request_id": "c3-8",
+    "client": "c3",
+    "node": "node3",
+    "seq": 47,
+    "mod_revision": 48
+   },
+   "c3-9": {
+    "request_id": "c3-9",
+    "client": "c3",
+    "node": "node3",
+    "seq": 48,
+    "mod_revision": 49
+   },
+   "c4-1": {
+    "request_id": "c4-1",
+    "client": "c4",
+    "node": "node4",
+    "seq": 1,
+    "mod_revision": 2
+   },
+   "c4-10": {
+    "request_id": "c4-10",
+    "client": "c4",
+    "node": "node4",
+    "seq": 49,
+    "mod_revision": 50
+   },
+   "c4-2": {
+    "request_id": "c4-2",
+    "client": "c4",
+    "node": "node4",
+    "seq": 9,
+    "mod_revision": 10
+   },
+   "c4-3": {
+    "request_id": "c4-3",
+    "client": "c4",
+    "node": "node4",
+    "seq": 14,
+    "mod_revision": 15
+   },
+   "c4-4": {
+    "request_id": "c4-4",
+    "client": "c4",
+    "node": "node4",
+    "seq": 18,
+    "mod_revision": 19
+   },
+   "c4-5": {
+    "request_id": "c4-5",
+    "client": "c4",
+    "node": "node4",
+    "seq": 22,
+    "mod_revision": 23
+   },
+   "c4-6": {
+    "request_id": "c4-6",
+    "client": "c4",
+    "node": "node4",
+    "seq": 28,
+    "mod_revision": 29
+   },
+   "c4-7": {
+    "request_id": "c4-7",
+    "client": "c4",
+    "node": "node4",
+    "seq": 35,
+    "mod_revision": 36
+   },
+   "c4-8": {
+    "request_id": "c4-8",
+    "client": "c4",
+    "node": "node4",
+    "seq": 39,
+    "mod_revision": 40
+   },
+   "c4-9": {
+    "request_id": "c4-9",
+    "client": "c4",
+    "node": "node4",
+    "seq": 45,
+    "mod_revision": 46
+   },
+   "c5-1": {
+    "request_id": "c5-1",
+    "client": "c5",
+    "node": "node5",
+    "seq": 4,
+    "mod_revision": 5
+   },
+   "c5-10": {
+    "request_id": "c5-10",
+    "client": "c5",
+    "node": "node5",
+    "seq": 41,
+    "mod_revision": 42
+   },
+   "c5-2": {
+    "request_id": "c5-2",
+    "client": "c5",
+    "node": "node5",
+    "seq": 7,
+    "mod_revision": 8
+   },
+   "c5-3": {
+    "request_id": "c5-3",
+    "client": "c5",
+    "node": "node5",
+    "seq": 8,
+    "mod_revision": 9
+   },
+   "c5-4": {
+    "request_id": "c5-4",
+    "client": "c5",
+    "node": "node5",
+    "seq": 15,
+    "mod_revision": 16
+   },
+   "c5-5": {
+    "request_id": "c5-5",
+    "client": "c5",
+    "node": "node5",
+    "seq": 21,
+    "mod_revision": 22
+   },
+   "c5-6": {
+    "request_id": "c5-6",
+    "client": "c5",
+    "node": "node5",
+    "seq": 23,
+    "mod_revision": 24
+   },
+   "c5-7": {
+    "request_id": "c5-7",
+    "client": "c5",
+    "node": "node5",
+    "seq": 27,
+    "mod_revision": 28
+   },
+   "c5-8": {
+    "request_id": "c5-8",
+    "client": "c5",
+    "node": "node5",
+    "seq": 32,
+    "mod_revision": 33
+   },
+   "c5-9": {
+    "request_id": "c5-9",
+    "client": "c5",
+    "node": "node5",
+    "seq": 37,
+    "mod_revision": 38
+   }
+  },
+  "log": {
+   "1": {
+    "request_id": "c4-1",
+    "client": "c4",
+    "node": "node4",
+    "seq": 1,
+    "mod_revision": 2
+   },
+   "2": {
+    "request_id": "c3-1",
+    "client": "c3",
+    "node": "node3",
+    "seq": 2,
+    "mod_revision": 3
+   },
+   "3": {
+    "request_id": "c1-1",
+    "client": "c1",
+    "node": "node1",
+    "seq": 3,
+    "mod_revision": 4
+   },
+   "4": {
+    "request_id": "c5-1",
+    "client": "c5",
+    "node": "node5",
+    "seq": 4,
+    "mod_revision": 5
+   },
+   "5": {
+    "request_id": "c2-1",
+    "client": "c2",
+    "node": "node2",
+    "seq": 5,
+    "mod_revision": 6
+   },
+   "6": {
+    "request_id": "c1-2",
+    "client": "c1",
+    "node": "node1",
+    "seq": 6,
+    "mod_revision": 7
+   },
+   "7": {
+    "request_id": "c5-2",
+    "client": "c5",
+    "node": "node5",
+    "seq": 7,
+    "mod_revision": 8
+   },
+   "8": {
+    "request_id": "c5-3",
+    "client": "c5",
+    "node": "node5",
+    "seq": 8,
+    "mod_revision": 9
+   },
+   "9": {
+    "request_id": "c4-2",
+    "client": "c4",
+    "node": "node4",
+    "seq": 9,
+    "mod_revision": 10
+   },
+   "10": {
+    "request_id": "c2-2",
+    "client": "c2",
+    "node": "node2",
+    "seq": 10,
+    "mod_revision": 11
+   },
+   "11": {
+    "request_id": "c3-2",
+    "client": "c3",
+    "node": "node3",
+    "seq": 11,
+    "mod_revision": 12
+   },
+   "12": {
+    "request_id": "c1-3",
+    "client": "c1",
+    "node": "node1",
+    "seq": 12,
+    "mod_revision": 13
+   },
+   "13": {
+    "request_id": "c2-3",
+    "client": "c2",
+    "node": "node2",
+    "seq": 13,
+    "mod_revision": 14
+   },
+   "14": {
+    "request_id": "c4-3",
+    "client": "c4",
+    "node": "node4",
+    "seq": 14,
+    "mod_revision": 15
+   },
+   "15": {
+    "request_id": "c5-4",
+    "client": "c5",
+    "node": "node5",
+    "seq": 15,
+    "mod_revision": 16
+   },
+   "16": {
+    "request_id": "c3-3",
+    "client": "c3",
+    "node": "node3",
+    "seq": 16,
+    "mod_revision": 17
+   },
+   "17": {
+    "request_id": "c1-4",
+    "client": "c1",
+    "node": "node1",
+    "seq": 17,
+    "mod_revision": 18
+   },
+   "18": {
+    "request_id": "c4-4",
+    "client": "c4",
+    "node": "node4",
+    "seq": 18,
+    "mod_revision": 19
+   },
+   "19": {
+    "request_id": "c2-4",
+    "client": "c2",
+    "node": "node2",
+    "seq": 19,
+    "mod_revision": 20
+   },
+   "20": {
+    "request_id": "c1-5",
+    "client": "c1",
+    "node": "node1",
+    "seq": 20,
+    "mod_revision": 21
+   },
+   "21": {
+    "request_id": "c5-5",
+    "client": "c5",
+    "node": "node5",
+    "seq": 21,
+    "mod_revision": 22
+   },
+   "22": {
+    "request_id": "c4-5",
+    "client": "c4",
+    "node": "node4",
+    "seq": 22,
+    "mod_revision": 23
+   },
+   "23": {
+    "request_id": "c5-6",
+    "client": "c5",
+    "node": "node5",
+    "seq": 23,
+    "mod_revision": 24
+   },
+   "24": {
+    "request_id": "c2-5",
+    "client": "c2",
+    "node": "node2",
+    "seq": 24,
+    "mod_revision": 25
+   },
+   "25": {
+    "request_id": "c3-4",
+    "client": "c3",
+    "node": "node3",
+    "seq": 25,
+    "mod_revision": 26
+   },
+   "26": {
+    "request_id": "c1-6",
+    "client": "c1",
+    "node": "node1",
+    "seq": 26,
+    "mod_revision": 27
+   },
+   "27": {
+    "request_id": "c5-7",
+    "client": "c5",
+    "node": "node5",
+    "seq": 27,
+    "mod_revision": 28
+   },
+   "28": {
+    "request_id": "c4-6",
+    "client": "c4",
+    "node": "node4",
+    "seq": 28,
+    "mod_revision": 29
+   },
+   "29": {
+    "request_id": "c2-6",
+    "client": "c2",
+    "node": "node2",
+    "seq": 29,
+    "mod_revision": 30
+   },
+   "30": {
+    "request_id": "c1-7",
+    "client": "c1",
+    "node": "node1",
+    "seq": 30,
+    "mod_revision": 31
+   },
+   "31": {
+    "request_id": "c1-8",
+    "client": "c1",
+    "node": "node1",
+    "seq": 31,
+    "mod_revision": 32
+   },
+   "32": {
+    "request_id": "c5-8",
+    "client": "c5",
+    "node": "node5",
+    "seq": 32,
+    "mod_revision": 33
+   },
+   "33": {
+    "request_id": "c3-5",
+    "client": "c3",
+    "node": "node3",
+    "seq": 33,
+    "mod_revision": 34
+   },
+   "34": {
+    "request_id": "c2-7",
+    "client": "c2",
+    "node": "node2",
+    "seq": 34,
+    "mod_revision": 35
+   },
+   "35": {
+    "request_id": "c4-7",
+    "client": "c4",
+    "node": "node4",
+    "seq": 35,
+    "mod_revision": 36
+   },
+   "36": {
+    "request_id": "c1-9",
+    "client": "c1",
+    "node": "node1",
+    "seq": 36,
+    "mod_revision": 37
+   },
+   "37": {
+    "request_id": "c5-9",
+    "client": "c5",
+    "node": "node5",
+    "seq": 37,
+    "mod_revision": 38
+   },
+   "38": {
+    "request_id": "c3-6",
+    "client": "c3",
+    "node": "node3",
+    "seq": 38,
+    "mod_revision": 39
+   },
+   "39": {
+    "request_id": "c4-8",
+    "client": "c4",
+    "node": "node4",
+    "seq": 39,
+    "mod_revision": 40
+   },
+   "40": {
+    "request_id": "c2-8",
+    "client": "c2",
+    "node": "node2",
+    "seq": 40,
+    "mod_revision": 41
+   },
+   "41": {
+    "request_id": "c5-10",
+    "client": "c5",
+    "node": "node5",
+    "seq": 41,
+    "mod_revision": 42
+   },
+   "42": {
+    "request_id": "c3-7",
+    "client": "c3",
+    "node": "node3",
+    "seq": 42,
+    "mod_revision": 43
+   },
+   "43": {
+    "request_id": "c2-9",
+    "client": "c2",
+    "node": "node2",
+    "seq": 43,
+    "mod_revision": 44
+   },
+   "44": {
+    "request_id": "c1-10",
+    "client": "c1",
+    "node": "node1",
+    "seq": 44,
+    "mod_revision": 45
+   },
+   "45": {
+    "request_id": "c4-9",
+    "client": "c4",
+    "node": "node4",
+    "seq": 45,
+    "mod_revision": 46
+   },
+   "46": {
+    "request_id": "c2-10",
+    "client": "c2",
+    "node": "node2",
+    "seq": 46,
+    "mod_revision": 47
+   },
+   "47": {
+    "request_id": "c3-8",
+    "client": "c3",
+    "node": "node3",
+    "seq": 47,
+    "mod_revision": 48
+   },
+   "48": {
+    "request_id": "c3-9",
+    "client": "c3",
+    "node": "node3",
+    "seq": 48,
+    "mod_revision": 49
+   },
+   "49": {
+    "request_id": "c4-10",
+    "client": "c4",
+    "node": "node4",
+    "seq": 49,
+    "mod_revision": 50
+   },
+   "50": {
+    "request_id": "c3-10",
+    "client": "c3",
+    "node": "node3",
+    "seq": 50,
+    "mod_revision": 51
+   }
+  },
+  "keys": 101,
+  "digest": "e7e101be68d177c3"
+ },
+ "replicas": [
+  {
+   "endpoint": "store1",
+   "serializable": true,
+   "member_id": "4a780942533fd54d",
+   "revision": 51,
+   "raft_term": 3,
+   "counter": 50,
+   "applied": {
+    "c1-1": {
+     "request_id": "c1-1",
+     "client": "c1",
+     "node": "node1",
+     "seq": 3,
+     "mod_revision": 4
+    },
+    "c1-10": {
+     "request_id": "c1-10",
+     "client": "c1",
+     "node": "node1",
+     "seq": 44,
+     "mod_revision": 45
+    },
+    "c1-2": {
+     "request_id": "c1-2",
+     "client": "c1",
+     "node": "node1",
+     "seq": 6,
+     "mod_revision": 7
+    },
+    "c1-3": {
+     "request_id": "c1-3",
+     "client": "c1",
+     "node": "node1",
+     "seq": 12,
+     "mod_revision": 13
+    },
+    "c1-4": {
+     "request_id": "c1-4",
+     "client": "c1",
+     "node": "node1",
+     "seq": 17,
+     "mod_revision": 18
+    },
+    "c1-5": {
+     "request_id": "c1-5",
+     "client": "c1",
+     "node": "node1",
+     "seq": 20,
+     "mod_revision": 21
+    },
+    "c1-6": {
+     "request_id": "c1-6",
+     "client": "c1",
+     "node": "node1",
+     "seq": 26,
+     "mod_revision": 27
+    },
+    "c1-7": {
+     "request_id": "c1-7",
+     "client": "c1",
+     "node": "node1",
+     "seq": 30,
+     "mod_revision": 31
+    },
+    "c1-8": {
+     "request_id": "c1-8",
+     "client": "c1",
+     "node": "node1",
+     "seq": 31,
+     "mod_revision": 32
+    },
+    "c1-9": {
+     "request_id": "c1-9",
+     "client": "c1",
+     "node": "node1",
+     "seq": 36,
+     "mod_revision": 37
+    },
+    "c2-1": {
+     "request_id": "c2-1",
+     "client": "c2",
+     "node": "node2",
+     "seq": 5,
+     "mod_revision": 6
+    },
+    "c2-10": {
+     "request_id": "c2-10",
+     "client": "c2",
+     "node": "node2",
+     "seq": 46,
+     "mod_revision": 47
+    },
+    "c2-2": {
+     "request_id": "c2-2",
+     "client": "c2",
+     "node": "node2",
+     "seq": 10,
+     "mod_revision": 11
+    },
+    "c2-3": {
+     "request_id": "c2-3",
+     "client": "c2",
+     "node": "node2",
+     "seq": 13,
+     "mod_revision": 14
+    },
+    "c2-4": {
+     "request_id": "c2-4",
+     "client": "c2",
+     "node": "node2",
+     "seq": 19,
+     "mod_revision": 20
+    },
+    "c2-5": {
+     "request_id": "c2-5",
+     "client": "c2",
+     "node": "node2",
+     "seq": 24,
+     "mod_revision": 25
+    },
+    "c2-6": {
+     "request_id": "c2-6",
+     "client": "c2",
+     "node": "node2",
+     "seq": 29,
+     "mod_revision": 30
+    },
+    "c2-7": {
+     "request_id": "c2-7",
+     "client": "c2",
+     "node": "node2",
+     "seq": 34,
+     "mod_revision": 35
+    },
+    "c2-8": {
+     "request_id": "c2-8",
+     "client": "c2",
+     "node": "node2",
+     "seq": 40,
+     "mod_revision": 41
+    },
+    "c2-9": {
+     "request_id": "c2-9",
+     "client": "c2",
+     "node": "node2",
+     "seq": 43,
+     "mod_revision": 44
+    },
+    "c3-1": {
+     "request_id": "c3-1",
+     "client": "c3",
+     "node": "node3",
+     "seq": 2,
+     "mod_revision": 3
+    },
+    "c3-10": {
+     "request_id": "c3-10",
+     "client": "c3",
+     "node": "node3",
+     "seq": 50,
+     "mod_revision": 51
+    },
+    "c3-2": {
+     "request_id": "c3-2",
+     "client": "c3",
+     "node": "node3",
+     "seq": 11,
+     "mod_revision": 12
+    },
+    "c3-3": {
+     "request_id": "c3-3",
+     "client": "c3",
+     "node": "node3",
+     "seq": 16,
+     "mod_revision": 17
+    },
+    "c3-4": {
+     "request_id": "c3-4",
+     "client": "c3",
+     "node": "node3",
+     "seq": 25,
+     "mod_revision": 26
+    },
+    "c3-5": {
+     "request_id": "c3-5",
+     "client": "c3",
+     "node": "node3",
+     "seq": 33,
+     "mod_revision": 34
+    },
+    "c3-6": {
+     "request_id": "c3-6",
+     "client": "c3",
+     "node": "node3",
+     "seq": 38,
+     "mod_revision": 39
+    },
+    "c3-7": {
+     "request_id": "c3-7",
+     "client": "c3",
+     "node": "node3",
+     "seq": 42,
+     "mod_revision": 43
+    },
+    "c3-8": {
+     "request_id": "c3-8",
+     "client": "c3",
+     "node": "node3",
+     "seq": 47,
+     "mod_revision": 48
+    },
+    "c3-9": {
+     "request_id": "c3-9",
+     "client": "c3",
+     "node": "node3",
+     "seq": 48,
+     "mod_revision": 49
+    },
+    "c4-1": {
+     "request_id": "c4-1",
+     "client": "c4",
+     "node": "node4",
+     "seq": 1,
+     "mod_revision": 2
+    },
+    "c4-10": {
+     "request_id": "c4-10",
+     "client": "c4",
+     "node": "node4",
+     "seq": 49,
+     "mod_revision": 50
+    },
+    "c4-2": {
+     "request_id": "c4-2",
+     "client": "c4",
+     "node": "node4",
+     "seq": 9,
+     "mod_revision": 10
+    },
+    "c4-3": {
+     "request_id": "c4-3",
+     "client": "c4",
+     "node": "node4",
+     "seq": 14,
+     "mod_revision": 15
+    },
+    "c4-4": {
+     "request_id": "c4-4",
+     "client": "c4",
+     "node": "node4",
+     "seq": 18,
+     "mod_revision": 19
+    },
+    "c4-5": {
+     "request_id": "c4-5",
+     "client": "c4",
+     "node": "node4",
+     "seq": 22,
+     "mod_revision": 23
+    },
+    "c4-6": {
+     "request_id": "c4-6",
+     "client": "c4",
+     "node": "node4",
+     "seq": 28,
+     "mod_revision": 29
+    },
+    "c4-7": {
+     "request_id": "c4-7",
+     "client": "c4",
+     "node": "node4",
+     "seq": 35,
+     "mod_revision": 36
+    },
+    "c4-8": {
+     "request_id": "c4-8",
+     "client": "c4",
+     "node": "node4",
+     "seq": 39,
+     "mod_revision": 40
+    },
+    "c4-9": {
+     "request_id": "c4-9",
+     "client": "c4",
+     "node": "node4",
+     "seq": 45,
+     "mod_revision": 46
+    },
+    "c5-1": {
+     "request_id": "c5-1",
+     "client": "c5",
+     "node": "node5",
+     "seq": 4,
+     "mod_revision": 5
+    },
+    "c5-10": {
+     "request_id": "c5-10",
+     "client": "c5",
+     "node": "node5",
+     "seq": 41,
+     "mod_revision": 42
+    },
+    "c5-2": {
+     "request_id": "c5-2",
+     "client": "c5",
+     "node": "node5",
+     "seq": 7,
+     "mod_revision": 8
+    },
+    "c5-3": {
+     "request_id": "c5-3",
+     "client": "c5",
+     "node": "node5",
+     "seq": 8,
+     "mod_revision": 9
+    },
+    "c5-4": {
+     "request_id": "c5-4",
+     "client": "c5",
+     "node": "node5",
+     "seq": 15,
+     "mod_revision": 16
+    },
+    "c5-5": {
+     "request_id": "c5-5",
+     "client": "c5",
+     "node": "node5",
+     "seq": 21,
+     "mod_revision": 22
+    },
+    "c5-6": {
+     "request_id": "c5-6",
+     "client": "c5",
+     "node": "node5",
+     "seq": 23,
+     "mod_revision": 24
+    },
+    "c5-7": {
+     "request_id": "c5-7",
+     "client": "c5",
+     "node": "node5",
+     "seq": 27,
+     "mod_revision": 28
+    },
+    "c5-8": {
+     "request_id": "c5-8",
+     "client": "c5",
+     "node": "node5",
+     "seq": 32,
+     "mod_revision": 33
+    },
+    "c5-9": {
+     "request_id": "c5-9",
+     "client": "c5",
+     "node": "node5",
+     "seq": 37,
+     "mod_revision": 38
+    }
+   },
+   "log": {
+    "1": {
+     "request_id": "c4-1",
+     "client": "c4",
+     "node": "node4",
+     "seq": 1,
+     "mod_revision": 2
+    },
+    "2": {
+     "request_id": "c3-1",
+     "client": "c3",
+     "node": "node3",
+     "seq": 2,
+     "mod_revision": 3
+    },
+    "3": {
+     "request_id": "c1-1",
+     "client": "c1",
+     "node": "node1",
+     "seq": 3,
+     "mod_revision": 4
+    },
+    "4": {
+     "request_id": "c5-1",
+     "client": "c5",
+     "node": "node5",
+     "seq": 4,
+     "mod_revision": 5
+    },
+    "5": {
+     "request_id": "c2-1",
+     "client": "c2",
+     "node": "node2",
+     "seq": 5,
+     "mod_revision": 6
+    },
+    "6": {
+     "request_id": "c1-2",
+     "client": "c1",
+     "node": "node1",
+     "seq": 6,
+     "mod_revision": 7
+    },
+    "7": {
+     "request_id": "c5-2",
+     "client": "c5",
+     "node": "node5",
+     "seq": 7,
+     "mod_revision": 8
+    },
+    "8": {
+     "request_id": "c5-3",
+     "client": "c5",
+     "node": "node5",
+     "seq": 8,
+     "mod_revision": 9
+    },
+    "9": {
+     "request_id": "c4-2",
+     "client": "c4",
+     "node": "node4",
+     "seq": 9,
+     "mod_revision": 10
+    },
+    "10": {
+     "request_id": "c2-2",
+     "client": "c2",
+     "node": "node2",
+     "seq": 10,
+     "mod_revision": 11
+    },
+    "11": {
+     "request_id": "c3-2",
+     "client": "c3",
+     "node": "node3",
+     "seq": 11,
+     "mod_revision": 12
+    },
+    "12": {
+     "request_id": "c1-3",
+     "client": "c1",
+     "node": "node1",
+     "seq": 12,
+     "mod_revision": 13
+    },
+    "13": {
+     "request_id": "c2-3",
+     "client": "c2",
+     "node": "node2",
+     "seq": 13,
+     "mod_revision": 14
+    },
+    "14": {
+     "request_id": "c4-3",
+     "client": "c4",
+     "node": "node4",
+     "seq": 14,
+     "mod_revision": 15
+    },
+    "15": {
+     "request_id": "c5-4",
+     "client": "c5",
+     "node": "node5",
+     "seq": 15,
+     "mod_revision": 16
+    },
+    "16": {
+     "request_id": "c3-3",
+     "client": "c3",
+     "node": "node3",
+     "seq": 16,
+     "mod_revision": 17
+    },
+    "17": {
+     "request_id": "c1-4",
+     "client": "c1",
+     "node": "node1",
+     "seq": 17,
+     "mod_revision": 18
+    },
+    "18": {
+     "request_id": "c4-4",
+     "client": "c4",
+     "node": "node4",
+     "seq": 18,
+     "mod_revision": 19
+    },
+    "19": {
+     "request_id": "c2-4",
+     "client": "c2",
+     "node": "node2",
+     "seq": 19,
+     "mod_revision": 20
+    },
+    "20": {
+     "request_id": "c1-5",
+     "client": "c1",
+     "node": "node1",
+     "seq": 20,
+     "mod_revision": 21
+    },
+    "21": {
+     "request_id": "c5-5",
+     "client": "c5",
+     "node": "node5",
+     "seq": 21,
+     "mod_revision": 22
+    },
+    "22": {
+     "request_id": "c4-5",
+     "client": "c4",
+     "node": "node4",
+     "seq": 22,
+     "mod_revision": 23
+    },
+    "23": {
+     "request_id": "c5-6",
+     "client": "c5",
+     "node": "node5",
+     "seq": 23,
+     "mod_revision": 24
+    },
+    "24": {
+     "request_id": "c2-5",
+     "client": "c2",
+     "node": "node2",
+     "seq": 24,
+     "mod_revision": 25
+    },
+    "25": {
+     "request_id": "c3-4",
+     "client": "c3",
+     "node": "node3",
+     "seq": 25,
+     "mod_revision": 26
+    },
+    "26": {
+     "request_id": "c1-6",
+     "client": "c1",
+     "node": "node1",
+     "seq": 26,
+     "mod_revision": 27
+    },
+    "27": {
+     "request_id": "c5-7",
+     "client": "c5",
+     "node": "node5",
+     "seq": 27,
+     "mod_revision": 28
+    },
+    "28": {
+     "request_id": "c4-6",
+     "client": "c4",
+     "node": "node4",
+     "seq": 28,
+     "mod_revision": 29
+    },
+    "29": {
+     "request_id": "c2-6",
+     "client": "c2",
+     "node": "node2",
+     "seq": 29,
+     "mod_revision": 30
+    },
+    "30": {
+     "request_id": "c1-7",
+     "client": "c1",
+     "node": "node1",
+     "seq": 30,
+     "mod_revision": 31
+    },
+    "31": {
+     "request_id": "c1-8",
+     "client": "c1",
+     "node": "node1",
+     "seq": 31,
+     "mod_revision": 32
+    },
+    "32": {
+     "request_id": "c5-8",
+     "client": "c5",
+     "node": "node5",
+     "seq": 32,
+     "mod_revision": 33
+    },
+    "33": {
+     "request_id": "c3-5",
+     "client": "c3",
+     "node": "node3",
+     "seq": 33,
+     "mod_revision": 34
+    },
+    "34": {
+     "request_id": "c2-7",
+     "client": "c2",
+     "node": "node2",
+     "seq": 34,
+     "mod_revision": 35
+    },
+    "35": {
+     "request_id": "c4-7",
+     "client": "c4",
+     "node": "node4",
+     "seq": 35,
+     "mod_revision": 36
+    },
+    "36": {
+     "request_id": "c1-9",
+     "client": "c1",
+     "node": "node1",
+     "seq": 36,
+     "mod_revision": 37
+    },
+    "37": {
+     "request_id": "c5-9",
+     "client": "c5",
+     "node": "node5",
+     "seq": 37,
+     "mod_revision": 38
+    },
+    "38": {
+     "request_id": "c3-6",
+     "client": "c3",
+     "node": "node3",
+     "seq": 38,
+     "mod_revision": 39
+    },
+    "39": {
+     "request_id": "c4-8",
+     "client": "c4",
+     "node": "node4",
+     "seq": 39,
+     "mod_revision": 40
+    },
+    "40": {
+     "request_id": "c2-8",
+     "client": "c2",
+     "node": "node2",
+     "seq": 40,
+     "mod_revision": 41
+    },
+    "41": {
+     "request_id": "c5-10",
+     "client": "c5",
+     "node": "node5",
+     "seq": 41,
+     "mod_revision": 42
+    },
+    "42": {
+     "request_id": "c3-7",
+     "client": "c3",
+     "node": "node3",
+     "seq": 42,
+     "mod_revision": 43
+    },
+    "43": {
+     "request_id": "c2-9",
+     "client": "c2",
+     "node": "node2",
+     "seq": 43,
+     "mod_revision": 44
+    },
+    "44": {
+     "request_id": "c1-10",
+     "client": "c1",
+     "node": "node1",
+     "seq": 44,
+     "mod_revision": 45
+    },
+    "45": {
+     "request_id": "c4-9",
+     "client": "c4",
+     "node": "node4",
+     "seq": 45,
+     "mod_revision": 46
+    },
+    "46": {
+     "request_id": "c2-10",
+     "client": "c2",
+     "node": "node2",
+     "seq": 46,
+     "mod_revision": 47
+    },
+    "47": {
+     "request_id": "c3-8",
+     "client": "c3",
+     "node": "node3",
+     "seq": 47,
+     "mod_revision": 48
+    },
+    "48": {
+     "request_id": "c3-9",
+     "client": "c3",
+     "node": "node3",
+     "seq": 48,
+     "mod_revision": 49
+    },
+    "49": {
+     "request_id": "c4-10",
+     "client": "c4",
+     "node": "node4",
+     "seq": 49,
+     "mod_revision": 50
+    },
+    "50": {
+     "request_id": "c3-10",
+     "client": "c3",
+     "node": "node3",
+     "seq": 50,
+     "mod_revision": 51
+    }
+   },
+   "keys": 101,
+   "digest": "e7e101be68d177c3"
+  },
+  {
+   "endpoint": "store2",
+   "serializable": true,
+   "member_id": "1c4e7ca25097dc6a",
+   "revision": 51,
+   "raft_term": 3,
+   "counter": 50,
+   "applied": {
+    "c1-1": {
+     "request_id": "c1-1",
+     "client": "c1",
+     "node": "node1",
+     "seq": 3,
+     "mod_revision": 4
+    },
+    "c1-10": {
+     "request_id": "c1-10",
+     "client": "c1",
+     "node": "node1",
+     "seq": 44,
+     "mod_revision": 45
+    },
+    "c1-2": {
+     "request_id": "c1-2",
+     "client": "c1",
+     "node": "node1",
+     "seq": 6,
+     "mod_revision": 7
+    },
+    "c1-3": {
+     "request_id": "c1-3",
+     "client": "c1",
+     "node": "node1",
+     "seq": 12,
+     "mod_revision": 13
+    },
+    "c1-4": {
+     "request_id": "c1-4",
+     "client": "c1",
+     "node": "node1",
+     "seq": 17,
+     "mod_revision": 18
+    },
+    "c1-5": {
+     "request_id": "c1-5",
+     "client": "c1",
+     "node": "node1",
+     "seq": 20,
+     "mod_revision": 21
+    },
+    "c1-6": {
+     "request_id": "c1-6",
+     "client": "c1",
+     "node": "node1",
+     "seq": 26,
+     "mod_revision": 27
+    },
+    "c1-7": {
+     "request_id": "c1-7",
+     "client": "c1",
+     "node": "node1",
+     "seq": 30,
+     "mod_revision": 31
+    },
+    "c1-8": {
+     "request_id": "c1-8",
+     "client": "c1",
+     "node": "node1",
+     "seq": 31,
+     "mod_revision": 32
+    },
+    "c1-9": {
+     "request_id": "c1-9",
+     "client": "c1",
+     "node": "node1",
+     "seq": 36,
+     "mod_revision": 37
+    },
+    "c2-1": {
+     "request_id": "c2-1",
+     "client": "c2",
+     "node": "node2",
+     "seq": 5,
+     "mod_revision": 6
+    },
+    "c2-10": {
+     "request_id": "c2-10",
+     "client": "c2",
+     "node": "node2",
+     "seq": 46,
+     "mod_revision": 47
+    },
+    "c2-2": {
+     "request_id": "c2-2",
+     "client": "c2",
+     "node": "node2",
+     "seq": 10,
+     "mod_revision": 11
+    },
+    "c2-3": {
+     "request_id": "c2-3",
+     "client": "c2",
+     "node": "node2",
+     "seq": 13,
+     "mod_revision": 14
+    },
+    "c2-4": {
+     "request_id": "c2-4",
+     "client": "c2",
+     "node": "node2",
+     "seq": 19,
+     "mod_revision": 20
+    },
+    "c2-5": {
+     "request_id": "c2-5",
+     "client": "c2",
+     "node": "node2",
+     "seq": 24,
+     "mod_revision": 25
+    },
+    "c2-6": {
+     "request_id": "c2-6",
+     "client": "c2",
+     "node": "node2",
+     "seq": 29,
+     "mod_revision": 30
+    },
+    "c2-7": {
+     "request_id": "c2-7",
+     "client": "c2",
+     "node": "node2",
+     "seq": 34,
+     "mod_revision": 35
+    },
+    "c2-8": {
+     "request_id": "c2-8",
+     "client": "c2",
+     "node": "node2",
+     "seq": 40,
+     "mod_revision": 41
+    },
+    "c2-9": {
+     "request_id": "c2-9",
+     "client": "c2",
+     "node": "node2",
+     "seq": 43,
+     "mod_revision": 44
+    },
+    "c3-1": {
+     "request_id": "c3-1",
+     "client": "c3",
+     "node": "node3",
+     "seq": 2,
+     "mod_revision": 3
+    },
+    "c3-10": {
+     "request_id": "c3-10",
+     "client": "c3",
+     "node": "node3",
+     "seq": 50,
+     "mod_revision": 51
+    },
+    "c3-2": {
+     "request_id": "c3-2",
+     "client": "c3",
+     "node": "node3",
+     "seq": 11,
+     "mod_revision": 12
+    },
+    "c3-3": {
+     "request_id": "c3-3",
+     "client": "c3",
+     "node": "node3",
+     "seq": 16,
+     "mod_revision": 17
+    },
+    "c3-4": {
+     "request_id": "c3-4",
+     "client": "c3",
+     "node": "node3",
+     "seq": 25,
+     "mod_revision": 26
+    },
+    "c3-5": {
+     "request_id": "c3-5",
+     "client": "c3",
+     "node": "node3",
+     "seq": 33,
+     "mod_revision": 34
+    },
+    "c3-6": {
+     "request_id": "c3-6",
+     "client": "c3",
+     "node": "node3",
+     "seq": 38,
+     "mod_revision": 39
+    },
+    "c3-7": {
+     "request_id": "c3-7",
+     "client": "c3",
+     "node": "node3",
+     "seq": 42,
+     "mod_revision": 43
+    },
+    "c3-8": {
+     "request_id": "c3-8",
+     "client": "c3",
+     "node": "node3",
+     "seq": 47,
+     "mod_revision": 48
+    },
+    "c3-9": {
+     "request_id": "c3-9",
+     "client": "c3",
+     "node": "node3",
+     "seq": 48,
+     "mod_revision": 49
+    },
+    "c4-1": {
+     "request_id": "c4-1",
+     "client": "c4",
+     "node": "node4",
+     "seq": 1,
+     "mod_revision": 2
+    },
+    "c4-10": {
+     "request_id": "c4-10",
+     "client": "c4",
+     "node": "node4",
+     "seq": 49,
+     "mod_revision": 50
+    },
+    "c4-2": {
+     "request_id": "c4-2",
+     "client": "c4",
+     "node": "node4",
+     "seq": 9,
+     "mod_revision": 10
+    },
+    "c4-3": {
+     "request_id": "c4-3",
+     "client": "c4",
+     "node": "node4",
+     "seq": 14,
+     "mod_revision": 15
+    },
+    "c4-4": {
+     "request_id": "c4-4",
+     "client": "c4",
+     "node": "node4",
+     "seq": 18,
+     "mod_revision": 19
+    },
+    "c4-5": {
+     "request_id": "c4-5",
+     "client": "c4",
+     "node": "node4",
+     "seq": 22,
+     "mod_revision": 23
+    },
+    "c4-6": {
+     "request_id": "c4-6",
+     "client": "c4",
+     "node": "node4",
+     "seq": 28,
+     "mod_revision": 29
+    },
+    "c4-7": {
+     "request_id": "c4-7",
+     "client": "c4",
+     "node": "node4",
+     "seq": 35,
+     "mod_revision": 36
+    },
+    "c4-8": {
+     "request_id": "c4-8",
+     "client": "c4",
+     "node": "node4",
+     "seq": 39,
+     "mod_revision": 40
+    },
+    "c4-9": {
+     "request_id": "c4-9",
+     "client": "c4",
+     "node": "node4",
+     "seq": 45,
+     "mod_revision": 46
+    },
+    "c5-1": {
+     "request_id": "c5-1",
+     "client": "c5",
+     "node": "node5",
+     "seq": 4,
+     "mod_revision": 5
+    },
+    "c5-10": {
+     "request_id": "c5-10",
+     "client": "c5",
+     "node": "node5",
+     "seq": 41,
+     "mod_revision": 42
+    },
+    "c5-2": {
+     "request_id": "c5-2",
+     "client": "c5",
+     "node": "node5",
+     "seq": 7,
+     "mod_revision": 8
+    },
+    "c5-3": {
+     "request_id": "c5-3",
+     "client": "c5",
+     "node": "node5",
+     "seq": 8,
+     "mod_revision": 9
+    },
+    "c5-4": {
+     "request_id": "c5-4",
+     "client": "c5",
+     "node": "node5",
+     "seq": 15,
+     "mod_revision": 16
+    },
+    "c5-5": {
+     "request_id": "c5-5",
+     "client": "c5",
+     "node": "node5",
+     "seq": 21,
+     "mod_revision": 22
+    },
+    "c5-6": {
+     "request_id": "c5-6",
+     "client": "c5",
+     "node": "node5",
+     "seq": 23,
+     "mod_revision": 24
+    },
+    "c5-7": {
+     "request_id": "c5-7",
+     "client": "c5",
+     "node": "node5",
+     "seq": 27,
+     "mod_revision": 28
+    },
+    "c5-8": {
+     "request_id": "c5-8",
+     "client": "c5",
+     "node": "node5",
+     "seq": 32,
+     "mod_revision": 33
+    },
+    "c5-9": {
+     "request_id": "c5-9",
+     "client": "c5",
+     "node": "node5",
+     "seq": 37,
+     "mod_revision": 38
+    }
+   },
+   "log": {
+    "1": {
+     "request_id": "c4-1",
+     "client": "c4",
+     "node": "node4",
+     "seq": 1,
+     "mod_revision": 2
+    },
+    "2": {
+     "request_id": "c3-1",
+     "client": "c3",
+     "node": "node3",
+     "seq": 2,
+     "mod_revision": 3
+    },
+    "3": {
+     "request_id": "c1-1",
+     "client": "c1",
+     "node": "node1",
+     "seq": 3,
+     "mod_revision": 4
+    },
+    "4": {
+     "request_id": "c5-1",
+     "client": "c5",
+     "node": "node5",
+     "seq": 4,
+     "mod_revision": 5
+    },
+    "5": {
+     "request_id": "c2-1",
+     "client": "c2",
+     "node": "node2",
+     "seq": 5,
+     "mod_revision": 6
+    },
+    "6": {
+     "request_id": "c1-2",
+     "client": "c1",
+     "node": "node1",
+     "seq": 6,
+     "mod_revision": 7
+    },
+    "7": {
+     "request_id": "c5-2",
+     "client": "c5",
+     "node": "node5",
+     "seq": 7,
+     "mod_revision": 8
+    },
+    "8": {
+     "request_id": "c5-3",
+     "client": "c5",
+     "node": "node5",
+     "seq": 8,
+     "mod_revision": 9
+    },
+    "9": {
+     "request_id": "c4-2",
+     "client": "c4",
+     "node": "node4",
+     "seq": 9,
+     "mod_revision": 10
+    },
+    "10": {
+     "request_id": "c2-2",
+     "client": "c2",
+     "node": "node2",
+     "seq": 10,
+     "mod_revision": 11
+    },
+    "11": {
+     "request_id": "c3-2",
+     "client": "c3",
+     "node": "node3",
+     "seq": 11,
+     "mod_revision": 12
+    },
+    "12": {
+     "request_id": "c1-3",
+     "client": "c1",
+     "node": "node1",
+     "seq": 12,
+     "mod_revision": 13
+    },
+    "13": {
+     "request_id": "c2-3",
+     "client": "c2",
+     "node": "node2",
+     "seq": 13,
+     "mod_revision": 14
+    },
+    "14": {
+     "request_id": "c4-3",
+     "client": "c4",
+     "node": "node4",
+     "seq": 14,
+     "mod_revision": 15
+    },
+    "15": {
+     "request_id": "c5-4",
+     "client": "c5",
+     "node": "node5",
+     "seq": 15,
+     "mod_revision": 16
+    },
+    "16": {
+     "request_id": "c3-3",
+     "client": "c3",
+     "node": "node3",
+     "seq": 16,
+     "mod_revision": 17
+    },
+    "17": {
+     "request_id": "c1-4",
+     "client": "c1",
+     "node": "node1",
+     "seq": 17,
+     "mod_revision": 18
+    },
+    "18": {
+     "request_id": "c4-4",
+     "client": "c4",
+     "node": "node4",
+     "seq": 18,
+     "mod_revision": 19
+    },
+    "19": {
+     "request_id": "c2-4",
+     "client": "c2",
+     "node": "node2",
+     "seq": 19,
+     "mod_revision": 20
+    },
+    "20": {
+     "request_id": "c1-5",
+     "client": "c1",
+     "node": "node1",
+     "seq": 20,
+     "mod_revision": 21
+    },
+    "21": {
+     "request_id": "c5-5",
+     "client": "c5",
+     "node": "node5",
+     "seq": 21,
+     "mod_revision": 22
+    },
+    "22": {
+     "request_id": "c4-5",
+     "client": "c4",
+     "node": "node4",
+     "seq": 22,
+     "mod_revision": 23
+    },
+    "23": {
+     "request_id": "c5-6",
+     "client": "c5",
+     "node": "node5",
+     "seq": 23,
+     "mod_revision": 24
+    },
+    "24": {
+     "request_id": "c2-5",
+     "client": "c2",
+     "node": "node2",
+     "seq": 24,
+     "mod_revision": 25
+    },
+    "25": {
+     "request_id": "c3-4",
+     "client": "c3",
+     "node": "node3",
+     "seq": 25,
+     "mod_revision": 26
+    },
+    "26": {
+     "request_id": "c1-6",
+     "client": "c1",
+     "node": "node1",
+     "seq": 26,
+     "mod_revision": 27
+    },
+    "27": {
+     "request_id": "c5-7",
+     "client": "c5",
+     "node": "node5",
+     "seq": 27,
+     "mod_revision": 28
+    },
+    "28": {
+     "request_id": "c4-6",
+     "client": "c4",
+     "node": "node4",
+     "seq": 28,
+     "mod_revision": 29
+    },
+    "29": {
+     "request_id": "c2-6",
+     "client": "c2",
+     "node": "node2",
+     "seq": 29,
+     "mod_revision": 30
+    },
+    "30": {
+     "request_id": "c1-7",
+     "client": "c1",
+     "node": "node1",
+     "seq": 30,
+     "mod_revision": 31
+    },
+    "31": {
+     "request_id": "c1-8",
+     "client": "c1",
+     "node": "node1",
+     "seq": 31,
+     "mod_revision": 32
+    },
+    "32": {
+     "request_id": "c5-8",
+     "client": "c5",
+     "node": "node5",
+     "seq": 32,
+     "mod_revision": 33
+    },
+    "33": {
+     "request_id": "c3-5",
+     "client": "c3",
+     "node": "node3",
+     "seq": 33,
+     "mod_revision": 34
+    },
+    "34": {
+     "request_id": "c2-7",
+     "client": "c2",
+     "node": "node2",
+     "seq": 34,
+     "mod_revision": 35
+    },
+    "35": {
+     "request_id": "c4-7",
+     "client": "c4",
+     "node": "node4",
+     "seq": 35,
+     "mod_revision": 36
+    },
+    "36": {
+     "request_id": "c1-9",
+     "client": "c1",
+     "node": "node1",
+     "seq": 36,
+     "mod_revision": 37
+    },
+    "37": {
+     "request_id": "c5-9",
+     "client": "c5",
+     "node": "node5",
+     "seq": 37,
+     "mod_revision": 38
+    },
+    "38": {
+     "request_id": "c3-6",
+     "client": "c3",
+     "node": "node3",
+     "seq": 38,
+     "mod_revision": 39
+    },
+    "39": {
+     "request_id": "c4-8",
+     "client": "c4",
+     "node": "node4",
+     "seq": 39,
+     "mod_revision": 40
+    },
+    "40": {
+     "request_id": "c2-8",
+     "client": "c2",
+     "node": "node2",
+     "seq": 40,
+     "mod_revision": 41
+    },
+    "41": {
+     "request_id": "c5-10",
+     "client": "c5",
+     "node": "node5",
+     "seq": 41,
+     "mod_revision": 42
+    },
+    "42": {
+     "request_id": "c3-7",
+     "client": "c3",
+     "node": "node3",
+     "seq": 42,
+     "mod_revision": 43
+    },
+    "43": {
+     "request_id": "c2-9",
+     "client": "c2",
+     "node": "node2",
+     "seq": 43,
+     "mod_revision": 44
+    },
+    "44": {
+     "request_id": "c1-10",
+     "client": "c1",
+     "node": "node1",
+     "seq": 44,
+     "mod_revision": 45
+    },
+    "45": {
+     "request_id": "c4-9",
+     "client": "c4",
+     "node": "node4",
+     "seq": 45,
+     "mod_revision": 46
+    },
+    "46": {
+     "request_id": "c2-10",
+     "client": "c2",
+     "node": "node2",
+     "seq": 46,
+     "mod_revision": 47
+    },
+    "47": {
+     "request_id": "c3-8",
+     "client": "c3",
+     "node": "node3",
+     "seq": 47,
+     "mod_revision": 48
+    },
+    "48": {
+     "request_id": "c3-9",
+     "client": "c3",
+     "node": "node3",
+     "seq": 48,
+     "mod_revision": 49
+    },
+    "49": {
+     "request_id": "c4-10",
+     "client": "c4",
+     "node": "node4",
+     "seq": 49,
+     "mod_revision": 50
+    },
+    "50": {
+     "request_id": "c3-10",
+     "client": "c3",
+     "node": "node3",
+     "seq": 50,
+     "mod_revision": 51
+    }
+   },
+   "keys": 101,
+   "digest": "e7e101be68d177c3"
+  },
+  {
+   "endpoint": "store3",
+   "serializable": true,
+   "member_id": "6d0cc35b72c5fadf",
+   "revision": 51,
+   "raft_term": 3,
+   "counter": 50,
+   "applied": {
+    "c1-1": {
+     "request_id": "c1-1",
+     "client": "c1",
+     "node": "node1",
+     "seq": 3,
+     "mod_revision": 4
+    },
+    "c1-10": {
+     "request_id": "c1-10",
+     "client": "c1",
+     "node": "node1",
+     "seq": 44,
+     "mod_revision": 45
+    },
+    "c1-2": {
+     "request_id": "c1-2",
+     "client": "c1",
+     "node": "node1",
+     "seq": 6,
+     "mod_revision": 7
+    },
+    "c1-3": {
+     "request_id": "c1-3",
+     "client": "c1",
+     "node": "node1",
+     "seq": 12,
+     "mod_revision": 13
+    },
+    "c1-4": {
+     "request_id": "c1-4",
+     "client": "c1",
+     "node": "node1",
+     "seq": 17,
+     "mod_revision": 18
+    },
+    "c1-5": {
+     "request_id": "c1-5",
+     "client": "c1",
+     "node": "node1",
+     "seq": 20,
+     "mod_revision": 21
+    },
+    "c1-6": {
+     "request_id": "c1-6",
+     "client": "c1",
+     "node": "node1",
+     "seq": 26,
+     "mod_revision": 27
+    },
+    "c1-7": {
+     "request_id": "c1-7",
+     "client": "c1",
+     "node": "node1",
+     "seq": 30,
+     "mod_revision": 31
+    },
+    "c1-8": {
+     "request_id": "c1-8",
+     "client": "c1",
+     "node": "node1",
+     "seq": 31,
+     "mod_revision": 32
+    },
+    "c1-9": {
+     "request_id": "c1-9",
+     "client": "c1",
+     "node": "node1",
+     "seq": 36,
+     "mod_revision": 37
+    },
+    "c2-1": {
+     "request_id": "c2-1",
+     "client": "c2",
+     "node": "node2",
+     "seq": 5,
+     "mod_revision": 6
+    },
+    "c2-10": {
+     "request_id": "c2-10",
+     "client": "c2",
+     "node": "node2",
+     "seq": 46,
+     "mod_revision": 47
+    },
+    "c2-2": {
+     "request_id": "c2-2",
+     "client": "c2",
+     "node": "node2",
+     "seq": 10,
+     "mod_revision": 11
+    },
+    "c2-3": {
+     "request_id": "c2-3",
+     "client": "c2",
+     "node": "node2",
+     "seq": 13,
+     "mod_revision": 14
+    },
+    "c2-4": {
+     "request_id": "c2-4",
+     "client": "c2",
+     "node": "node2",
+     "seq": 19,
+     "mod_revision": 20
+    },
+    "c2-5": {
+     "request_id": "c2-5",
+     "client": "c2",
+     "node": "node2",
+     "seq": 24,
+     "mod_revision": 25
+    },
+    "c2-6": {
+     "request_id": "c2-6",
+     "client": "c2",
+     "node": "node2",
+     "seq": 29,
+     "mod_revision": 30
+    },
+    "c2-7": {
+     "request_id": "c2-7",
+     "client": "c2",
+     "node": "node2",
+     "seq": 34,
+     "mod_revision": 35
+    },
+    "c2-8": {
+     "request_id": "c2-8",
+     "client": "c2",
+     "node": "node2",
+     "seq": 40,
+     "mod_revision": 41
+    },
+    "c2-9": {
+     "request_id": "c2-9",
+     "client": "c2",
+     "node": "node2",
+     "seq": 43,
+     "mod_revision": 44
+    },
+    "c3-1": {
+     "request_id": "c3-1",
+     "client": "c3",
+     "node": "node3",
+     "seq": 2,
+     "mod_revision": 3
+    },
+    "c3-10": {
+     "request_id": "c3-10",
+     "client": "c3",
+     "node": "node3",
+     "seq": 50,
+     "mod_revision": 51
+    },
+    "c3-2": {
+     "request_id": "c3-2",
+     "client": "c3",
+     "node": "node3",
+     "seq": 11,
+     "mod_revision": 12
+    },
+    "c3-3": {
+     "request_id": "c3-3",
+     "client": "c3",
+     "node": "node3",
+     "seq": 16,
+     "mod_revision": 17
+    },
+    "c3-4": {
+     "request_id": "c3-4",
+     "client": "c3",
+     "node": "node3",
+     "seq": 25,
+     "mod_revision": 26
+    },
+    "c3-5": {
+     "request_id": "c3-5",
+     "client": "c3",
+     "node": "node3",
+     "seq": 33,
+     "mod_revision": 34
+    },
+    "c3-6": {
+     "request_id": "c3-6",
+     "client": "c3",
+     "node": "node3",
+     "seq": 38,
+     "mod_revision": 39
+    },
+    "c3-7": {
+     "request_id": "c3-7",
+     "client": "c3",
+     "node": "node3",
+     "seq": 42,
+     "mod_revision": 43
+    },
+    "c3-8": {
+     "request_id": "c3-8",
+     "client": "c3",
+     "node": "node3",
+     "seq": 47,
+     "mod_revision": 48
+    },
+    "c3-9": {
+     "request_id": "c3-9",
+     "client": "c3",
+     "node": "node3",
+     "seq": 48,
+     "mod_revision": 49
+    },
+    "c4-1": {
+     "request_id": "c4-1",
+     "client": "c4",
+     "node": "node4",
+     "seq": 1,
+     "mod_revision": 2
+    },
+    "c4-10": {
+     "request_id": "c4-10",
+     "client": "c4",
+     "node": "node4",
+     "seq": 49,
+     "mod_revision": 50
+    },
+    "c4-2": {
+     "request_id": "c4-2",
+     "client": "c4",
+     "node": "node4",
+     "seq": 9,
+     "mod_revision": 10
+    },
+    "c4-3": {
+     "request_id": "c4-3",
+     "client": "c4",
+     "node": "node4",
+     "seq": 14,
+     "mod_revision": 15
+    },
+    "c4-4": {
+     "request_id": "c4-4",
+     "client": "c4",
+     "node": "node4",
+     "seq": 18,
+     "mod_revision": 19
+    },
+    "c4-5": {
+     "request_id": "c4-5",
+     "client": "c4",
+     "node": "node4",
+     "seq": 22,
+     "mod_revision": 23
+    },
+    "c4-6": {
+     "request_id": "c4-6",
+     "client": "c4",
+     "node": "node4",
+     "seq": 28,
+     "mod_revision": 29
+    },
+    "c4-7": {
+     "request_id": "c4-7",
+     "client": "c4",
+     "node": "node4",
+     "seq": 35,
+     "mod_revision": 36
+    },
+    "c4-8": {
+     "request_id": "c4-8",
+     "client": "c4",
+     "node": "node4",
+     "seq": 39,
+     "mod_revision": 40
+    },
+    "c4-9": {
+     "request_id": "c4-9",
+     "client": "c4",
+     "node": "node4",
+     "seq": 45,
+     "mod_revision": 46
+    },
+    "c5-1": {
+     "request_id": "c5-1",
+     "client": "c5",
+     "node": "node5",
+     "seq": 4,
+     "mod_revision": 5
+    },
+    "c5-10": {
+     "request_id": "c5-10",
+     "client": "c5",
+     "node": "node5",
+     "seq": 41,
+     "mod_revision": 42
+    },
+    "c5-2": {
+     "request_id": "c5-2",
+     "client": "c5",
+     "node": "node5",
+     "seq": 7,
+     "mod_revision": 8
+    },
+    "c5-3": {
+     "request_id": "c5-3",
+     "client": "c5",
+     "node": "node5",
+     "seq": 8,
+     "mod_revision": 9
+    },
+    "c5-4": {
+     "request_id": "c5-4",
+     "client": "c5",
+     "node": "node5",
+     "seq": 15,
+     "mod_revision": 16
+    },
+    "c5-5": {
+     "request_id": "c5-5",
+     "client": "c5",
+     "node": "node5",
+     "seq": 21,
+     "mod_revision": 22
+    },
+    "c5-6": {
+     "request_id": "c5-6",
+     "client": "c5",
+     "node": "node5",
+     "seq": 23,
+     "mod_revision": 24
+    },
+    "c5-7": {
+     "request_id": "c5-7",
+     "client": "c5",
+     "node": "node5",
+     "seq": 27,
+     "mod_revision": 28
+    },
+    "c5-8": {
+     "request_id": "c5-8",
+     "client": "c5",
+     "node": "node5",
+     "seq": 32,
+     "mod_revision": 33
+    },
+    "c5-9": {
+     "request_id": "c5-9",
+     "client": "c5",
+     "node": "node5",
+     "seq": 37,
+     "mod_revision": 38
+    }
+   },
+   "log": {
+    "1": {
+     "request_id": "c4-1",
+     "client": "c4",
+     "node": "node4",
+     "seq": 1,
+     "mod_revision": 2
+    },
+    "2": {
+     "request_id": "c3-1",
+     "client": "c3",
+     "node": "node3",
+     "seq": 2,
+     "mod_revision": 3
+    },
+    "3": {
+     "request_id": "c1-1",
+     "client": "c1",
+     "node": "node1",
+     "seq": 3,
+     "mod_revision": 4
+    },
+    "4": {
+     "request_id": "c5-1",
+     "client": "c5",
+     "node": "node5",
+     "seq": 4,
+     "mod_revision": 5
+    },
+    "5": {
+     "request_id": "c2-1",
+     "client": "c2",
+     "node": "node2",
+     "seq": 5,
+     "mod_revision": 6
+    },
+    "6": {
+     "request_id": "c1-2",
+     "client": "c1",
+     "node": "node1",
+     "seq": 6,
+     "mod_revision": 7
+    },
+    "7": {
+     "request_id": "c5-2",
+     "client": "c5",
+     "node": "node5",
+     "seq": 7,
+     "mod_revision": 8
+    },
+    "8": {
+     "request_id": "c5-3",
+     "client": "c5",
+     "node": "node5",
+     "seq": 8,
+     "mod_revision": 9
+    },
+    "9": {
+     "request_id": "c4-2",
+     "client": "c4",
+     "node": "node4",
+     "seq": 9,
+     "mod_revision": 10
+    },
+    "10": {
+     "request_id": "c2-2",
+     "client": "c2",
+     "node": "node2",
+     "seq": 10,
+     "mod_revision": 11
+    },
+    "11": {
+     "request_id": "c3-2",
+     "client": "c3",
+     "node": "node3",
+     "seq": 11,
+     "mod_revision": 12
+    },
+    "12": {
+     "request_id": "c1-3",
+     "client": "c1",
+     "node": "node1",
+     "seq": 12,
+     "mod_revision": 13
+    },
+    "13": {
+     "request_id": "c2-3",
+     "client": "c2",
+     "node": "node2",
+     "seq": 13,
+     "mod_revision": 14
+    },
+    "14": {
+     "request_id": "c4-3",
+     "client": "c4",
+     "node": "node4",
+     "seq": 14,
+     "mod_revision": 15
+    },
+    "15": {
+     "request_id": "c5-4",
+     "client": "c5",
+     "node": "node5",
+     "seq": 15,
+     "mod_revision": 16
+    },
+    "16": {
+     "request_id": "c3-3",
+     "client": "c3",
+     "node": "node3",
+     "seq": 16,
+     "mod_revision": 17
+    },
+    "17": {
+     "request_id": "c1-4",
+     "client": "c1",
+     "node": "node1",
+     "seq": 17,
+     "mod_revision": 18
+    },
+    "18": {
+     "request_id": "c4-4",
+     "client": "c4",
+     "node": "node4",
+     "seq": 18,
+     "mod_revision": 19
+    },
+    "19": {
+     "request_id": "c2-4",
+     "client": "c2",
+     "node": "node2",
+     "seq": 19,
+     "mod_revision": 20
+    },
+    "20": {
+     "request_id": "c1-5",
+     "client": "c1",
+     "node": "node1",
+     "seq": 20,
+     "mod_revision": 21
+    },
+    "21": {
+     "request_id": "c5-5",
+     "client": "c5",
+     "node": "node5",
+     "seq": 21,
+     "mod_revision": 22
+    },
+    "22": {
+     "request_id": "c4-5",
+     "client": "c4",
+     "node": "node4",
+     "seq": 22,
+     "mod_revision": 23
+    },
+    "23": {
+     "request_id": "c5-6",
+     "client": "c5",
+     "node": "node5",
+     "seq": 23,
+     "mod_revision": 24
+    },
+    "24": {
+     "request_id": "c2-5",
+     "client": "c2",
+     "node": "node2",
+     "seq": 24,
+     "mod_revision": 25
+    },
+    "25": {
+     "request_id": "c3-4",
+     "client": "c3",
+     "node": "node3",
+     "seq": 25,
+     "mod_revision": 26
+    },
+    "26": {
+     "request_id": "c1-6",
+     "client": "c1",
+     "node": "node1",
+     "seq": 26,
+     "mod_revision": 27
+    },
+    "27": {
+     "request_id": "c5-7",
+     "client": "c5",
+     "node": "node5",
+     "seq": 27,
+     "mod_revision": 28
+    },
+    "28": {
+     "request_id": "c4-6",
+     "client": "c4",
+     "node": "node4",
+     "seq": 28,
+     "mod_revision": 29
+    },
+    "29": {
+     "request_id": "c2-6",
+     "client": "c2",
+     "node": "node2",
+     "seq": 29,
+     "mod_revision": 30
+    },
+    "30": {
+     "request_id": "c1-7",
+     "client": "c1",
+     "node": "node1",
+     "seq": 30,
+     "mod_revision": 31
+    },
+    "31": {
+     "request_id": "c1-8",
+     "client": "c1",
+     "node": "node1",
+     "seq": 31,
+     "mod_revision": 32
+    },
+    "32": {
+     "request_id": "c5-8",
+     "client": "c5",
+     "node": "node5",
+     "seq": 32,
+     "mod_revision": 33
+    },
+    "33": {
+     "request_id": "c3-5",
+     "client": "c3",
+     "node": "node3",
+     "seq": 33,
+     "mod_revision": 34
+    },
+    "34": {
+     "request_id": "c2-7",
+     "client": "c2",
+     "node": "node2",
+     "seq": 34,
+     "mod_revision": 35
+    },
+    "35": {
+     "request_id": "c4-7",
+     "client": "c4",
+     "node": "node4",
+     "seq": 35,
+     "mod_revision": 36
+    },
+    "36": {
+     "request_id": "c1-9",
+     "client": "c1",
+     "node": "node1",
+     "seq": 36,
+     "mod_revision": 37
+    },
+    "37": {
+     "request_id": "c5-9",
+     "client": "c5",
+     "node": "node5",
+     "seq": 37,
+     "mod_revision": 38
+    },
+    "38": {
+     "request_id": "c3-6",
+     "client": "c3",
+     "node": "node3",
+     "seq": 38,
+     "mod_revision": 39
+    },
+    "39": {
+     "request_id": "c4-8",
+     "client": "c4",
+     "node": "node4",
+     "seq": 39,
+     "mod_revision": 40
+    },
+    "40": {
+     "request_id": "c2-8",
+     "client": "c2",
+     "node": "node2",
+     "seq": 40,
+     "mod_revision": 41
+    },
+    "41": {
+     "request_id": "c5-10",
+     "client": "c5",
+     "node": "node5",
+     "seq": 41,
+     "mod_revision": 42
+    },
+    "42": {
+     "request_id": "c3-7",
+     "client": "c3",
+     "node": "node3",
+     "seq": 42,
+     "mod_revision": 43
+    },
+    "43": {
+     "request_id": "c2-9",
+     "client": "c2",
+     "node": "node2",
+     "seq": 43,
+     "mod_revision": 44
+    },
+    "44": {
+     "request_id": "c1-10",
+     "client": "c1",
+     "node": "node1",
+     "seq": 44,
+     "mod_revision": 45
+    },
+    "45": {
+     "request_id": "c4-9",
+     "client": "c4",
+     "node": "node4",
+     "seq": 45,
+     "mod_revision": 46
+    },
+    "46": {
+     "request_id": "c2-10",
+     "client": "c2",
+     "node": "node2",
+     "seq": 46,
+     "mod_revision": 47
+    },
+    "47": {
+     "request_id": "c3-8",
+     "client": "c3",
+     "node": "node3",
+     "seq": 47,
+     "mod_revision": 48
+    },
+    "48": {
+     "request_id": "c3-9",
+     "client": "c3",
+     "node": "node3",
+     "seq": 48,
+     "mod_revision": 49
+    },
+    "49": {
+     "request_id": "c4-10",
+     "client": "c4",
+     "node": "node4",
+     "seq": 49,
+     "mod_revision": 50
+    },
+    "50": {
+     "request_id": "c3-10",
+     "client": "c3",
+     "node": "node3",
+     "seq": 50,
+     "mod_revision": 51
+    }
+   },
+   "keys": 101,
+   "digest": "e7e101be68d177c3"
+  }
+ ],
+ "hashkv": [
+  {
+   "endpoint": "store1",
+   "member_id": "4a780942533fd54d",
+   "revision": 51,
+   "hash": 1417053836,
+   "compact_revision": -1
+  },
+  {
+   "endpoint": "store2",
+   "member_id": "1c4e7ca25097dc6a",
+   "revision": 51,
+   "hash": 1417053836,
+   "compact_revision": -1
+  },
+  {
+   "endpoint": "store3",
+   "member_id": "6d0cc35b72c5fadf",
+   "revision": 51,
+   "hash": 1417053836,
+   "compact_revision": -1
+  }
+ ]
+}

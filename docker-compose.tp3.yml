@@ -1,0 +1,376 @@
+# GERADO por scripts/tp3_compose.py — não edite à mão.
+name: tp3
+networks:
+  appnet: {name: tp3_appnet}
+  peernet: {name: tp3_peernet}
+volumes:
+  store1-data: {}
+  store2-data: {}
+  store3-data: {}
+services:
+  etcd-sync:  # Cluster Sync: mutex do TP2 (namespace /clustersync/)
+    image: quay.io/coreos/etcd:v3.5.17
+    container_name: tp3-etcd-sync
+    command: [etcd, --name, sync, --data-dir, /etcd-data,
+              --listen-client-urls, 'http://0.0.0.0:2379', --advertise-client-urls, 'http://etcd-sync:2379']
+    networks: [appnet]
+    ports: ["${SYNC_HOST_PORT:-23790}:2379"]
+
+  store1:  # Cluster Store: réplica de R (namespace /store/R/)
+    image: quay.io/coreos/etcd:v3.5.17
+    container_name: tp3-store1
+    command: [etcd, --name, store1, --data-dir, /etcd-data,
+              --listen-client-urls, 'http://0.0.0.0:2379',
+              --advertise-client-urls, 'http://store1:2379',
+              --listen-peer-urls, 'http://0.0.0.0:2380',
+              --initial-advertise-peer-urls, 'http://store1-peer:2380',
+              --initial-cluster, 'store1=http://store1-peer:2380,store2=http://store2-peer:2380,store3=http://store3-peer:2380',
+              --initial-cluster-state, new, --initial-cluster-token, tp3-store,
+              --heartbeat-interval, '100', --election-timeout, '1000',
+              --snapshot-count, '100000']
+    volumes: ['store1-data:/etcd-data']
+    networks:
+      appnet: {}
+      peernet: {aliases: [store1-peer]}
+    ports: ["${STORE1_HOST_PORT:-23791}:2379"]
+
+  store2:  # Cluster Store: réplica de R (namespace /store/R/)
+    image: quay.io/coreos/etcd:v3.5.17
+    container_name: tp3-store2
+    command: [etcd, --name, store2, --data-dir, /etcd-data,
+              --listen-client-urls, 'http://0.0.0.0:2379',
+              --advertise-client-urls, 'http://store2:2379',
+              --listen-peer-urls, 'http://0.0.0.0:2380',
+              --initial-advertise-peer-urls, 'http://store2-peer:2380',
+              --initial-cluster, 'store1=http://store1-peer:2380,store2=http://store2-peer:2380,store3=http://store3-peer:2380',
+              --initial-cluster-state, new, --initial-cluster-token, tp3-store,
+              --heartbeat-interval, '100', --election-timeout, '1000',
+              --snapshot-count, '100000']
+    volumes: ['store2-data:/etcd-data']
+    networks:
+      appnet: {}
+      peernet: {aliases: [store2-peer]}
+    ports: ["${STORE2_HOST_PORT:-23792}:2379"]
+
+  store3:  # Cluster Store: réplica de R (namespace /store/R/)
+    image: quay.io/coreos/etcd:v3.5.17
+    container_name: tp3-store3
+    command: [etcd, --name, store3, --data-dir, /etcd-data,
+              --listen-client-urls, 'http://0.0.0.0:2379',
+              --advertise-client-urls, 'http://store3:2379',
+              --listen-peer-urls, 'http://0.0.0.0:2380',
+              --initial-advertise-peer-urls, 'http://store3-peer:2380',
+              --initial-cluster, 'store1=http://store1-peer:2380,store2=http://store2-peer:2380,store3=http://store3-peer:2380',
+              --initial-cluster-state, new, --initial-cluster-token, tp3-store,
+              --heartbeat-interval, '100', --election-timeout, '1000',
+              --snapshot-count, '100000']
+    volumes: ['store3-data:/etcd-data']
+    networks:
+      appnet: {}
+      peernet: {aliases: [store3-peer]}
+    ports: ["${STORE3_HOST_PORT:-23793}:2379"]
+
+  observer:
+    build: .
+    image: tp2-etcd-sync:latest
+    user: "${LOCAL_UID:-1000}:${LOCAL_GID:-1000}"
+    command: python -m clustersync.observer
+    volumes:
+      - ./logs:/app/logs
+    networks: [appnet]
+    extra_hosts: ['host.docker.internal:host-gateway']  # controlador de falhas roda no host
+    ports: ["${OBSERVER_HOST_PORT:-18080}:8000"]
+    environment:
+      OBSERVER_PORT: 8000
+      LOG_DIR: /app/logs/${RUN_ID:-tp3}
+
+  node1:
+    image: tp2-etcd-sync:latest
+    pull_policy: never  # imagem local, construída pelo serviço observer
+    user: "${LOCAL_UID:-1000}:${LOCAL_GID:-1000}"
+    command: python -m clustersync.node
+    volumes:
+      - ./logs:/app/logs
+    networks: [appnet]
+    extra_hosts: ['host.docker.internal:host-gateway']  # controlador de falhas roda no host
+    depends_on: [etcd-sync, observer]
+    environment:
+      NODE_ID: node1
+      NODE_PORT: 9000
+      ETCD_HOST: etcd-sync
+      ETCD_PORT: 2379
+      STORE_ENDPOINTS: store1=store1:2379,store2=store2:2379,store3=store3:2379
+      OBSERVER_URL: http://observer:8000
+      LOG_DIR: /app/logs/${RUN_ID:-tp3}
+      SYNC_MODE: ${SYNC_MODE:-etcd}
+      RUN_MODE: ${RUN_MODE:-docker}
+      SEED: ${SEED:-1}
+      RUN_ID: ${RUN_ID:-tp3}
+      CS_MIN: ${CS_MIN:-0.2}
+      CS_MAX: ${CS_MAX:-1.0}
+      SEMAPHORE_K: ${SEMAPHORE_K:-0}
+      STAGE_MIN: ${STAGE_MIN:-0.2}
+      STAGE_MAX: ${STAGE_MAX:-1.0}
+      STORE_ATTEMPT_TIMEOUT: ${STORE_ATTEMPT_TIMEOUT:-3.0}
+      STORE_DEADLINE: ${STORE_DEADLINE:-20.0}
+      FAULT_HOOK_URL: ${FAULT_HOOK_URL:-}
+
+  node2:
+    image: tp2-etcd-sync:latest
+    pull_policy: never  # imagem local, construída pelo serviço observer
+    user: "${LOCAL_UID:-1000}:${LOCAL_GID:-1000}"
+    command: python -m clustersync.node
+    volumes:
+      - ./logs:/app/logs
+    networks: [appnet]
+    extra_hosts: ['host.docker.internal:host-gateway']  # controlador de falhas roda no host
+    depends_on: [etcd-sync, observer]
+    environment:
+      NODE_ID: node2
+      NODE_PORT: 9000
+      ETCD_HOST: etcd-sync
+      ETCD_PORT: 2379
+      STORE_ENDPOINTS: store1=store1:2379,store2=store2:2379,store3=store3:2379
+      OBSERVER_URL: http://observer:8000
+      LOG_DIR: /app/logs/${RUN_ID:-tp3}
+      SYNC_MODE: ${SYNC_MODE:-etcd}
+      RUN_MODE: ${RUN_MODE:-docker}
+      SEED: ${SEED:-1}
+      RUN_ID: ${RUN_ID:-tp3}
+      CS_MIN: ${CS_MIN:-0.2}
+      CS_MAX: ${CS_MAX:-1.0}
+      SEMAPHORE_K: ${SEMAPHORE_K:-0}
+      STAGE_MIN: ${STAGE_MIN:-0.2}
+      STAGE_MAX: ${STAGE_MAX:-1.0}
+      STORE_ATTEMPT_TIMEOUT: ${STORE_ATTEMPT_TIMEOUT:-3.0}
+      STORE_DEADLINE: ${STORE_DEADLINE:-20.0}
+      FAULT_HOOK_URL: ${FAULT_HOOK_URL:-}
+
+  node3:
+    image: tp2-etcd-sync:latest
+    pull_policy: never  # imagem local, construída pelo serviço observer
+    user: "${LOCAL_UID:-1000}:${LOCAL_GID:-1000}"
+    command: python -m clustersync.node
+    volumes:
+      - ./logs:/app/logs
+    networks: [appnet]
+    extra_hosts: ['host.docker.internal:host-gateway']  # controlador de falhas roda no host
+    depends_on: [etcd-sync, observer]
+    environment:
+      NODE_ID: node3
+      NODE_PORT: 9000
+      ETCD_HOST: etcd-sync
+      ETCD_PORT: 2379
+      STORE_ENDPOINTS: store1=store1:2379,store2=store2:2379,store3=store3:2379
+      OBSERVER_URL: http://observer:8000
+      LOG_DIR: /app/logs/${RUN_ID:-tp3}
+      SYNC_MODE: ${SYNC_MODE:-etcd}
+      RUN_MODE: ${RUN_MODE:-docker}
+      SEED: ${SEED:-1}
+      RUN_ID: ${RUN_ID:-tp3}
+      CS_MIN: ${CS_MIN:-0.2}
+      CS_MAX: ${CS_MAX:-1.0}
+      SEMAPHORE_K: ${SEMAPHORE_K:-0}
+      STAGE_MIN: ${STAGE_MIN:-0.2}
+      STAGE_MAX: ${STAGE_MAX:-1.0}
+      STORE_ATTEMPT_TIMEOUT: ${STORE_ATTEMPT_TIMEOUT:-3.0}
+      STORE_DEADLINE: ${STORE_DEADLINE:-20.0}
+      FAULT_HOOK_URL: ${FAULT_HOOK_URL:-}
+
+  node4:
+    image: tp2-etcd-sync:latest
+    pull_policy: never  # imagem local, construída pelo serviço observer
+    user: "${LOCAL_UID:-1000}:${LOCAL_GID:-1000}"
+    command: python -m clustersync.node
+    volumes:
+      - ./logs:/app/logs
+    networks: [appnet]
+    extra_hosts: ['host.docker.internal:host-gateway']  # controlador de falhas roda no host
+    depends_on: [etcd-sync, observer]
+    environment:
+      NODE_ID: node4
+      NODE_PORT: 9000
+      ETCD_HOST: etcd-sync
+      ETCD_PORT: 2379
+      STORE_ENDPOINTS: store1=store1:2379,store2=store2:2379,store3=store3:2379
+      OBSERVER_URL: http://observer:8000
+      LOG_DIR: /app/logs/${RUN_ID:-tp3}
+      SYNC_MODE: ${SYNC_MODE:-etcd}
+      RUN_MODE: ${RUN_MODE:-docker}
+      SEED: ${SEED:-1}
+      RUN_ID: ${RUN_ID:-tp3}
+      CS_MIN: ${CS_MIN:-0.2}
+      CS_MAX: ${CS_MAX:-1.0}
+      SEMAPHORE_K: ${SEMAPHORE_K:-0}
+      STAGE_MIN: ${STAGE_MIN:-0.2}
+      STAGE_MAX: ${STAGE_MAX:-1.0}
+      STORE_ATTEMPT_TIMEOUT: ${STORE_ATTEMPT_TIMEOUT:-3.0}
+      STORE_DEADLINE: ${STORE_DEADLINE:-20.0}
+      FAULT_HOOK_URL: ${FAULT_HOOK_URL:-}
+
+  node5:
+    image: tp2-etcd-sync:latest
+    pull_policy: never  # imagem local, construída pelo serviço observer
+    user: "${LOCAL_UID:-1000}:${LOCAL_GID:-1000}"
+    command: python -m clustersync.node
+    volumes:
+      - ./logs:/app/logs
+    networks: [appnet]
+    extra_hosts: ['host.docker.internal:host-gateway']  # controlador de falhas roda no host
+    depends_on: [etcd-sync, observer]
+    environment:
+      NODE_ID: node5
+      NODE_PORT: 9000
+      ETCD_HOST: etcd-sync
+      ETCD_PORT: 2379
+      STORE_ENDPOINTS: store1=store1:2379,store2=store2:2379,store3=store3:2379
+      OBSERVER_URL: http://observer:8000
+      LOG_DIR: /app/logs/${RUN_ID:-tp3}
+      SYNC_MODE: ${SYNC_MODE:-etcd}
+      RUN_MODE: ${RUN_MODE:-docker}
+      SEED: ${SEED:-1}
+      RUN_ID: ${RUN_ID:-tp3}
+      CS_MIN: ${CS_MIN:-0.2}
+      CS_MAX: ${CS_MAX:-1.0}
+      SEMAPHORE_K: ${SEMAPHORE_K:-0}
+      STAGE_MIN: ${STAGE_MIN:-0.2}
+      STAGE_MAX: ${STAGE_MAX:-1.0}
+      STORE_ATTEMPT_TIMEOUT: ${STORE_ATTEMPT_TIMEOUT:-3.0}
+      STORE_DEADLINE: ${STORE_DEADLINE:-20.0}
+      FAULT_HOOK_URL: ${FAULT_HOOK_URL:-}
+
+  client1:
+    image: tp2-etcd-sync:latest
+    pull_policy: never  # imagem local, construída pelo serviço observer
+    user: "${LOCAL_UID:-1000}:${LOCAL_GID:-1000}"
+    command: python -m clustersync.client
+    volumes:
+      - ./logs:/app/logs
+    networks: [appnet]
+    extra_hosts: ['host.docker.internal:host-gateway']  # controlador de falhas roda no host
+    depends_on: [node1]
+    environment:
+      CLIENT_ID: c1
+      NODE_URL: http://node1:9000
+      LOG_DIR: /app/logs/${RUN_ID:-tp3}
+      SEED: ${SEED:-1}
+      RUN_ID: ${RUN_ID:-tp3}
+      START_AT: ${START_AT:-0}
+      REQUESTS: ${REQUESTS:-10}
+      THINK_MIN: ${THINK_MIN:-1.0}
+      THINK_MAX: ${THINK_MAX:-5.0}
+      HEAVY_CLIENT: ${HEAVY_CLIENT:-}
+      HEAVY_REQUESTS: ${HEAVY_REQUESTS:-30}
+      HEAVY_THINK_MIN: ${HEAVY_THINK_MIN:-0.0}
+      HEAVY_THINK_MAX: ${HEAVY_THINK_MAX:-0.3}
+      MAX_SENDS: ${MAX_SENDS:-20}
+      RESEND_WAIT: ${RESEND_WAIT:-1.0}
+
+  client2:
+    image: tp2-etcd-sync:latest
+    pull_policy: never  # imagem local, construída pelo serviço observer
+    user: "${LOCAL_UID:-1000}:${LOCAL_GID:-1000}"
+    command: python -m clustersync.client
+    volumes:
+      - ./logs:/app/logs
+    networks: [appnet]
+    extra_hosts: ['host.docker.internal:host-gateway']  # controlador de falhas roda no host
+    depends_on: [node2]
+    environment:
+      CLIENT_ID: c2
+      NODE_URL: http://node2:9000
+      LOG_DIR: /app/logs/${RUN_ID:-tp3}
+      SEED: ${SEED:-1}
+      RUN_ID: ${RUN_ID:-tp3}
+      START_AT: ${START_AT:-0}
+      REQUESTS: ${REQUESTS:-10}
+      THINK_MIN: ${THINK_MIN:-1.0}
+      THINK_MAX: ${THINK_MAX:-5.0}
+      HEAVY_CLIENT: ${HEAVY_CLIENT:-}
+      HEAVY_REQUESTS: ${HEAVY_REQUESTS:-30}
+      HEAVY_THINK_MIN: ${HEAVY_THINK_MIN:-0.0}
+      HEAVY_THINK_MAX: ${HEAVY_THINK_MAX:-0.3}
+      MAX_SENDS: ${MAX_SENDS:-20}
+      RESEND_WAIT: ${RESEND_WAIT:-1.0}
+
+  client3:
+    image: tp2-etcd-sync:latest
+    pull_policy: never  # imagem local, construída pelo serviço observer
+    user: "${LOCAL_UID:-1000}:${LOCAL_GID:-1000}"
+    command: python -m clustersync.client
+    volumes:
+      - ./logs:/app/logs
+    networks: [appnet]
+    extra_hosts: ['host.docker.internal:host-gateway']  # controlador de falhas roda no host
+    depends_on: [node3]
+    environment:
+      CLIENT_ID: c3
+      NODE_URL: http://node3:9000
+      LOG_DIR: /app/logs/${RUN_ID:-tp3}
+      SEED: ${SEED:-1}
+      RUN_ID: ${RUN_ID:-tp3}
+      START_AT: ${START_AT:-0}
+      REQUESTS: ${REQUESTS:-10}
+      THINK_MIN: ${THINK_MIN:-1.0}
+      THINK_MAX: ${THINK_MAX:-5.0}
+      HEAVY_CLIENT: ${HEAVY_CLIENT:-}
+      HEAVY_REQUESTS: ${HEAVY_REQUESTS:-30}
+      HEAVY_THINK_MIN: ${HEAVY_THINK_MIN:-0.0}
+      HEAVY_THINK_MAX: ${HEAVY_THINK_MAX:-0.3}
+      MAX_SENDS: ${MAX_SENDS:-20}
+      RESEND_WAIT: ${RESEND_WAIT:-1.0}
+
+  client4:
+    image: tp2-etcd-sync:latest
+    pull_policy: never  # imagem local, construída pelo serviço observer
+    user: "${LOCAL_UID:-1000}:${LOCAL_GID:-1000}"
+    command: python -m clustersync.client
+    volumes:
+      - ./logs:/app/logs
+    networks: [appnet]
+    extra_hosts: ['host.docker.internal:host-gateway']  # controlador de falhas roda no host
+    depends_on: [node4]
+    environment:
+      CLIENT_ID: c4
+      NODE_URL: http://node4:9000
+      LOG_DIR: /app/logs/${RUN_ID:-tp3}
+      SEED: ${SEED:-1}
+      RUN_ID: ${RUN_ID:-tp3}
+      START_AT: ${START_AT:-0}
+      REQUESTS: ${REQUESTS:-10}
+      THINK_MIN: ${THINK_MIN:-1.0}
+      THINK_MAX: ${THINK_MAX:-5.0}
+      HEAVY_CLIENT: ${HEAVY_CLIENT:-}
+      HEAVY_REQUESTS: ${HEAVY_REQUESTS:-30}
+      HEAVY_THINK_MIN: ${HEAVY_THINK_MIN:-0.0}
+      HEAVY_THINK_MAX: ${HEAVY_THINK_MAX:-0.3}
+      MAX_SENDS: ${MAX_SENDS:-20}
+      RESEND_WAIT: ${RESEND_WAIT:-1.0}
+
+  client5:
+    image: tp2-etcd-sync:latest
+    pull_policy: never  # imagem local, construída pelo serviço observer
+    user: "${LOCAL_UID:-1000}:${LOCAL_GID:-1000}"
+    command: python -m clustersync.client
+    volumes:
+      - ./logs:/app/logs
+    networks: [appnet]
+    extra_hosts: ['host.docker.internal:host-gateway']  # controlador de falhas roda no host
+    depends_on: [node5]
+    environment:
+      CLIENT_ID: c5
+      NODE_URL: http://node5:9000
+      LOG_DIR: /app/logs/${RUN_ID:-tp3}
+      SEED: ${SEED:-1}
+      RUN_ID: ${RUN_ID:-tp3}
+      START_AT: ${START_AT:-0}
+      REQUESTS: ${REQUESTS:-10}
+      THINK_MIN: ${THINK_MIN:-1.0}
+      THINK_MAX: ${THINK_MAX:-5.0}
+      HEAVY_CLIENT: ${HEAVY_CLIENT:-}
+      HEAVY_REQUESTS: ${HEAVY_REQUESTS:-30}
+      HEAVY_THINK_MIN: ${HEAVY_THINK_MIN:-0.0}
+      HEAVY_THINK_MAX: ${HEAVY_THINK_MAX:-0.3}
+      MAX_SENDS: ${MAX_SENDS:-20}
+      RESEND_WAIT: ${RESEND_WAIT:-1.0}
+
